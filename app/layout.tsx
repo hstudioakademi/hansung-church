@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ServiceBar from "@/components/ServiceBar";
 import Motion from "@/components/Motion";
 import VideoModal from "@/components/VideoModal";
+import OldLinks from "@/components/OldLinks";
 
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ServiceBar />
         <Motion />
         <VideoModal />
+        <OldLinks />
       </body>
     </html>
   );

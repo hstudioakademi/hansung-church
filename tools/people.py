@@ -49,7 +49,7 @@ PEOPLE = {
    {'name': '신미영 전도사', 'role': '유치부, 가정사역부', 'email': '', 'photo': 'media/static/man/smy.webp', 'sermons': None},
    {'name': '류세현 전도사', 'role': '취학부, 소망대학', 'email': 'qazwsxlel@naver.com', 'photo': 'media/static/man/rsh.webp', 'sermons': None},
    {'name': '김지환 전도사', 'role': '청년부, 상담사역부', 'email': 'jihwantim@gmail.com', 'photo': 'media/static/man/kimjihwan.webp', 'sermons': None},
-   {'name': '이예지 전도사', 'role': '영유아부, 아기학교부', 'email': 'tete2233@naver.com', 'photo': 'media/static/man/lyj.webp', 'sermons': None},
+   {'name': '이예지 전도사', 'role': '영아부, 아기학교부', 'email': 'tete2233@naver.com', 'photo': 'media/static/man/lyj.webp', 'sermons': None},
   ]},
   {'group': '교육 전도사', 'members': [
    {'name': '박바울 전도사', 'role': '청소년부, 차세대새가족부', 'email': 'ppo0802@naver.com', 'photo': 'media/static/man/parkpaul.webp', 'sermons': None},

@@ -114,7 +114,7 @@ export default function Page() {
                         <li key={p.name + p.photo} className="flex items-center gap-3">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={asset(p.photo)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full border border-ink object-cover object-top" />
-                          <span className="min-w-0"><span className="block truncate font-bold">{p.name}</span><span className="block truncate text-[12px] text-slate">{p.role}</span></span>
+                          <span className="min-w-0"><span className="block truncate font-bold">{p.name}</span><span className="block text-[12px] leading-snug text-slate">{p.role}</span></span>
                         </li>
                       ))}
                     </ul>

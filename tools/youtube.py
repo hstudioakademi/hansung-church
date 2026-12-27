@@ -137,6 +137,29 @@ PLAYLISTS = {
  'worship02_3': ('찬양대',      'PLX6gJOCo74oY'),
 }
 
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_video_state.json')
+
+def states():
+    """한 번 확인한 영상의 공개 여부. {videoId: True(일부공개)/False(공개)/None}"""
+    try: return json.load(io.open(STATE, encoding='utf-8'))
+    except Exception: return {}
+
+def save_states(memo):
+    json.dump(memo, io.open(STATE, 'w', encoding='utf-8'), ensure_ascii=False)
+
+def is_unlisted(vid, memo):
+    """일부공개면 True. 「일부공개」는 주소를 아는 사람만 보는 것이라 홈페이지에 두지 않는다."""
+    if vid in memo: return memo[vid]
+    try:
+        req = urllib.request.Request('https://www.youtube.com/watch?v=' + vid,
+                                     headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ko-KR'})
+        h = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace')
+    except Exception:
+        return None
+    m = re.search(r'"isUnlisted":(true|false)', h)
+    memo[vid] = (m.group(1) == 'true') if m else None
+    return memo[vid]
+
 def order(p):
     """글 차례. 날짜가 새것부터, 같은 날은 1부·2부·3부 차례로, 그 다음 글 번호가 큰 것부터."""
     m = re.search(r'(\d+)\s*부', p.get('title', ''))
@@ -197,10 +220,14 @@ def run_playlists(dry=False, only=None):
         vids = yp.fetch(pid)
         path, d = load(code)
         have = {v for p in d['posts'] for v in (p.get('youtube') or [])}
+        memo = states()
         seq = max([NEW_SEQ_FROM] + [int(p['seq']) for p in d['posts'] if str(p['seq']).isdigit()])
         new = 0
+        hidden = 0
         for v in reversed(vids):                      # 재생목록은 최신이 위, 오래된 것부터 넣는다
             if v['id'] in have: continue
+            if is_unlisted(v['id'], memo):            # 일부공개는 홈페이지에 두지 않는다
+                hidden += 1; continue
             seq += 1; new += 1
             t = v['title']
             d['posts'].append({
@@ -209,8 +236,9 @@ def run_playlists(dry=False, only=None):
                 'preacher': preacher(t) if code in SERMON else '',
                 'youtube': [v['id']], 'body': '', 'files': [], 'images': [],
             })
+        save_states(memo)
         nodate = sum(1 for p in d['posts'] if not p.get('date'))
-        print(f'[{name}] 재생목록 {len(vids)}개 · 게시판에 없던 것 {new}개 · 날짜 없는 글 {nodate}개')
+        print(f'[{name}] 재생목록 {len(vids)}개 · 게시판에 없던 것 {new}개 · 일부공개라 뺀 것 {hidden}개 · 날짜 없는 글 {nodate}개')
         total += new
         if new and not dry:
             d['posts'].sort(key=order, reverse=True)

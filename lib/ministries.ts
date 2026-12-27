@@ -11,7 +11,7 @@ export type Ministry = {
 
 export const MINISTRIES: Ministry[] = [
   { id: "nextgen", name: "차세대", en: "Next Gen", tagline: "영유아부부터 청소년부까지, 아이들이 자기 눈높이의 예배에서 하나님을 만납니다.",
-    worship: (n) => /영유아|유치|취학|청소년|캡틴|eKids|더브레이크/.test(n), roles: ["차세대", "영유아", "유치", "유년", "초등", "유초등", "청소년", "고등", "패밀리"],
+    worship: (n) => /영유아|유치|취학|청소년|캡틴|eKids|더브레이크/.test(n), roles: ["차세대", "영유아", "유치", "취학", "청소년", "중등", "고등", "교사양육", "가정사역", "아기학교", "패밀리"],
     depts: [
       { name: "영유아부", age: "0~3세", match: /영유아/, photo: { seq: 521512, i: 5 } },
       { name: "유치부", age: "4~6세", match: /유치부/, photo: { seq: 521148, i: 3 } },
@@ -29,10 +29,10 @@ export const MINISTRIES: Ministry[] = [
     worship: (n) => /^[1-6]부 예배|HUG|수요저녁/.test(n), roles: ["교구", "목양", "양육", "새가족", "중보"],
     links: [["H-빌리지 다락방 교안", "https://hansung-h-village.netlify.app/"], ["새가족 안내", "/newcomer/"], ["수요예배 말씀", "/tv/wednesday/"]] },
   { id: "mission", name: "전도·선교", en: "Mission", tagline: "행복한 사람이 행복한 세상을 만들도록, 이웃과 열방에 복음을 전합니다.",
-    worship: (n) => /화요전도/.test(n), roles: ["전도", "선교", "행축"],
+    worship: (n) => /화요전도/.test(n), roles: ["전도선교부", "전도지원부", "행축연구소"],
     links: [["화요전도예배 말씀", "/tv/tuesday/"]] },
   { id: "worship", name: "예배·찬양", en: "Worship", tagline: "예배와 찬양, 새벽과 금요일 밤의 기도로 교회의 심장을 뛰게 합니다.",
-    worship: (n) => /금요성령|새벽/.test(n), roles: ["예배부", "찬양", "교회음악"],
+    worship: (n) => /금요성령|새벽/.test(n), roles: ["예배부", "예배찬양", "찬양", "교회음악", "강단기도"],
     links: [["주일찬양", "/tv/praise-sunday/"], ["금요찬양", "/tv/praise-friday/"], ["찬양대", "/tv/choir/"]] },
   { id: "global", name: "다국어 예배", en: "Global", tagline: "영어와 중국어로도 함께 예배합니다. 아이들을 위한 eKids 영어예배도 있습니다.",
     worship: (n) => /영어|중국어/.test(n), roles: ["영어예배", "중국어"],
@@ -41,6 +41,6 @@ export const MINISTRIES: Ministry[] = [
     worship: (n) => /소망대학/.test(n), roles: ["소망대학"],
     links: [["예배 시간 전체", "/worship/"]] },
   { id: "care", name: "홀리킥 사랑부", en: "Together", tagline: "홀리킥 사랑부에서 함께 예배합니다. 1부는 6~12세, 2부는 13세부터 청장년까지 비전센터 5층에서 모입니다.",
-    worship: (n) => /사랑부/.test(n), roles: ["사랑부"],
+    worship: (n) => /사랑부/.test(n), roles: ["홀리킥"],
     links: [["예배 시간 전체", "/worship/"]] },
 ];

@@ -6,6 +6,15 @@ import { MINISTRIES } from "@/lib/ministries";
 
 export const metadata = { title: "부서 소개" };
 
+
+/** 보직 한 조각이 그 부서 낱말로 시작할 때만 담당으로 본다.
+ *  쉼표로 나누고 앞의 교구 번호는 뗀다. 「영어예배부」가 「예배부」에, 「차세대새가족부」가 「새가족」에 걸리지 않게. */
+const holds = (role: string, roles: string[]) =>
+  role.split(",").some((part) => {
+    const t = part.trim().replace(/^\d+/, "");
+    return roles.some((r) => t.startsWith(r));
+  });
+
 export default function Page() {
   const s = site();
   const rows = Object.values(s.worship).flat();
@@ -35,7 +44,7 @@ export default function Page() {
       <Wrap className="space-y-28 py-24">
         {MINISTRIES.map((m, i) => {
           const w = rows.filter(([n]) => m.worship(n));
-          const people = staff.filter((p) => m.roles.some((r) => p.role.includes(r)));
+          const people = staff.filter((p) => holds(p.role, m.roles));
           return (
             <section key={m.id} id={m.id} className="scroll-mt-40" aria-labelledby={`${m.id}-t`}>
               {/* Elevation의 부서 배너 → 도도식 대형 타이포 블록 */}

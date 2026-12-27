@@ -1,5 +1,9 @@
 # 한성교회 유튜브에 올라온 새 영상을 게시판에 넣고, 바뀌면 사이트를 다시 올린다.
 # 하루 네 번(한국시간 11시·15시·19시·23시) 돈다. 손으로 돌리려면 Actions 탭에서 Run workflow.
+#   1) 채널에 새로 올라온 공개 영상 (제목으로 게시판을 가른다)
+#   2) 재생목록에 든 영상 (일부공개도 들어간다. 재생목록이 곧 게시판 칸이다)
+#   3) 한성이야기·행사 재생목록
+#   4) 제목에 날짜가 없는 글은 유튜브에 올린 날
 name: 유튜브에서 새 영상 가져오기
 on:
   schedule:
@@ -27,7 +31,10 @@ jobs:
       - name: 유튜브에서 새 영상 읽기
         id: pull
         run: |
-          python tools/youtube.py
+          python tools/youtube.py            || echo '새 영상 읽기를 건너뛴다'
+          python tools/youtube.py --playlists || echo '재생목록 읽기를 건너뛴다'
+          python tools/story_board.py         || echo '한성이야기·행사 읽기를 건너뛴다'
+          python tools/fill_dates.py          || echo '날짜 채우기를 건너뛴다'
           if [ -n "$(git status --porcelain data)" ]; then
             echo "changed=yes" >> "$GITHUB_OUTPUT"
           else

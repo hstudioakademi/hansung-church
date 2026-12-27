@@ -54,7 +54,7 @@ function LatestBanner() {
 export function Hub({ section }: { section: Section }) {
   const s = SECTION[section];
   const sermons = section === "tv"
-    ? boardsOf("tv").filter((m) => !m.slug.startsWith("praise") && m.slug !== "choir").flatMap((m) => board(m.slug).posts.map((p) => toItem(p, m, shownIn(m, p).name))).sort((a, b) => b.date.localeCompare(a.date))
+    ? boardsOf("tv").filter((m) => !m.slug.startsWith("praise") && m.slug !== "choir" && m.slug !== "story").flatMap((m) => board(m.slug).posts.map((p) => toItem(p, m, shownIn(m, p).name))).sort((a, b) => b.date.localeCompare(a.date))
     : [];
   return (
     <>

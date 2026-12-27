@@ -46,9 +46,9 @@ export default function Nav() {
               return (
                 <li key={h} className="group relative flex h-16 items-center">
                   {h.startsWith("http") ? (
-                    <a href={h} target="_blank" rel="noopener" className="inline-flex items-center gap-1 px-2.5 py-2 text-[12px] lg:px-4 font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light">{t}<ArrowUpRight size={12} /></a>
+                    <a href={h} target="_blank" rel="noopener" className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[12px] lg:px-4 font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light">{t}<ArrowUpRight size={12} /></a>
                   ) : (
-                    <Link href={h} className={`px-2.5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] lg:px-4 transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
+                    <Link href={h} className={`whitespace-nowrap px-2.5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] lg:px-4 transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
                   )}
                   {sub && (
                     <div className="invisible absolute left-0 top-full z-10 w-56 border border-ink bg-canvas opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
@@ -66,7 +66,7 @@ export default function Nav() {
             })}
           </ul>
           <div className="flex items-center gap-2">
-            <Link href="/newcomer/" className="pill pill-orange hidden !py-2.5 text-sm sm:inline-flex">새가족 등록</Link>
+            <Link href="/newcomer/" className="pill pill-orange hidden whitespace-nowrap !py-2.5 text-sm sm:max-md:inline-flex lg:inline-flex">새가족 등록</Link>
             <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu-overlay" className="pill pill-ink whitespace-nowrap !py-2.5 text-sm">
               <span style={{ fontFamily: "var(--font-display)" }}>{open ? "CLOSE" : "MENU"}</span>
               <span className="relative block h-3 w-4" aria-hidden="true">

@@ -4,7 +4,7 @@ import PageHero, { Wrap } from "./PageHero";
 import BoardList, { type Item } from "./BoardList";
 import LiveList from "./LiveList";
 import { ArrowUpRight, Download, Play } from "./Icons";
-import { BOARDS, board, boardsOf, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
+import { BOARDS, board, boardsOf, listedBoards, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
 import { bookOf } from "@/lib/bible";
 
 const toItem = (p: Post, m: BoardMeta): Item => {
@@ -61,7 +61,7 @@ export function Hub({ section }: { section: Section }) {
       {section === "tv" && <LatestBanner />}
       <PageHero en={s.en} title={s.title} desc={s.desc} ghost={s.ghost} compact={section === "tv"} crumbs={[[section === "tv" ? "한성TV" : "한성LIFE", `/${section}/`]]}>
         <div className="flex flex-wrap gap-2">
-          {boardsOf(section).map((b) => <Link key={b.slug} href={href(b)} className="rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-bold hover:border-ink">{b.name}</Link>)}
+          {listedBoards(section).map((b) => <Link key={b.slug} href={href(b)} className="rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-bold hover:border-ink">{b.name}</Link>)}
         </div>
       </PageHero>
       {section === "tv" && (
@@ -75,7 +75,7 @@ export function Hub({ section }: { section: Section }) {
         </Wrap>
       )}
       <Wrap className="space-y-24 pb-32">
-        {boardsOf(section).map((m) => {
+        {listedBoards(section).map((m) => {
           const b = board(m.slug);
           const items = b.posts.slice(0, m.kind === "video" ? 3 : 4);
           return (
@@ -126,7 +126,7 @@ export function BoardPage({ section, slug }: { section: Section; slug: string })
       <PageHero en={m.section === "tv" ? "Hansung TV" : "Hansung life"} title={m.name} desc={m.blurb}
         crumbs={[[section === "tv" ? "한성TV" : "한성LIFE", `/${section}/`], [m.name, href(m)]]}>
         <div className="flex flex-wrap gap-2">
-          {boardsOf(section).map((x) => (
+          {listedBoards(section).map((x) => (
             <Link key={x.slug} href={href(x)} aria-current={x.slug === slug ? "page" : undefined}
               className={`rounded-full px-4 py-2 text-sm font-bold ${x.slug === slug ? "bg-ink text-canvas" : "border border-ink/15 bg-white hover:border-ink"}`}>{x.name}</Link>
           ))}

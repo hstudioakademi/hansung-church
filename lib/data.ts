@@ -36,6 +36,8 @@ export function board(slug: string): BoardMeta & { posts: Post[] } {
 }
 
 export const boardsOf = (s: Section) => BOARDS.filter((b) => b.section === s && board(b.slug).posts.length);
+/** 목록에 보이는 게시판. 갤러리H는 지금 작품이 H-빌리지에 올라가므로 빼고, 옛 글 쪽은 그대로 둔다. */
+export const listedBoards = (s: Section) => boardsOf(s).filter((x) => x.slug !== "gallery");
 
 export const ytThumb = (id: string, q: "hq" | "maxres" = "hq") => `https://i.ytimg.com/vi/${id}/${q}default.jpg`;
 

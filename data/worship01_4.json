@@ -2680,34 +2680,6 @@
 "images": []
 },
 {
-"seq": 900000416,
-"title": "20250531 교사강습회-초등부성경교실2부",
-"date": "2025-05-31",
-"views": 0,
-"bible": "",
-"preacher": "",
-"youtube": [
-"nRBjg0QeAMM"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
-"seq": 900000415,
-"title": "20250531 교사강습회-초등부성경교실1부",
-"date": "2025-05-31",
-"views": 0,
-"bible": "",
-"preacher": "",
-"youtube": [
-"5q1SX7xBEJo"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
 "seq": 900000414,
 "title": "20250531 교사강습회-찬양율동배우기(송소미 목사)",
 "date": "2025-05-31",
@@ -2744,6 +2716,34 @@
 "preacher": "",
 "youtube": [
 "JfLSzcBjiJ4"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 900000415,
+"title": "20250531 교사강습회-초등부성경교실1부",
+"date": "2025-05-31",
+"views": 0,
+"bible": "",
+"preacher": "",
+"youtube": [
+"5q1SX7xBEJo"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 900000416,
+"title": "20250531 교사강습회-초등부성경교실2부",
+"date": "2025-05-31",
+"views": 0,
+"bible": "",
+"preacher": "",
+"youtube": [
+"nRBjg0QeAMM"
 ],
 "body": "",
 "files": [],
@@ -3572,48 +3572,6 @@
 "images": []
 },
 {
-"seq": 900000384,
-"title": "2025년 1월 1일 엑소더스 3부 - 가정은 축복입니다 (빌립보서 2:6-8) - 장재기 목사",
-"date": "2025-01-01",
-"views": 0,
-"bible": "빌립보서 2:6-8",
-"preacher": "장재기 목사",
-"youtube": [
-"wI7Z2bPds3k"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
-"seq": 900000383,
-"title": "2025년 1월 1일 엑소더스 2부 - God's Ambassadors (사도행전 1:8) - 드러머 리노",
-"date": "2025-01-01",
-"views": 0,
-"bible": "사도행전 1:8",
-"preacher": "",
-"youtube": [
-"-tNDWC_1JjY"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
-"seq": 900000382,
-"title": "2025년 1월 1일 엑소더스 1부 - 느헤미야 리더십 (느헤미야 1:1~5) - 도원욱 담임목사",
-"date": "2025-01-01",
-"views": 0,
-"bible": "느헤미야 1:1~5",
-"preacher": "담임목사",
-"youtube": [
-"f-R5JhYYexc"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
 "seq": 900000381,
 "title": "25.1.1 [행복한 한성교회] 2025 신년금식집회 엑소더스",
 "date": "2025-01-01",
@@ -3624,18 +3582,6 @@
 "kIockPct89M"
 ],
 "body": "",
-"files": [],
-"images": []
-},
-{
-"seq": 519156,
-"title": "2025년 1월 1일 엑소더스 3부 - 가정은 축복입니다 (빌립보서 2:6-8) - 장재기 목사",
-"date": "2025-01-01",
-"views": 855,
-"bible": "빌립보서 2:6-8",
-"preacher": "장재기 목사",
-"youtube": [],
-"body": "<p><div class='embed-container'></div></p>",
 "files": [],
 "images": []
 },
@@ -3658,6 +3604,60 @@
 "views": 998,
 "bible": "느헤미야 1:1~5",
 "preacher": "도원욱 담임목사",
+"youtube": [],
+"body": "<p><div class='embed-container'></div></p>",
+"files": [],
+"images": []
+},
+{
+"seq": 900000382,
+"title": "2025년 1월 1일 엑소더스 1부 - 느헤미야 리더십 (느헤미야 1:1~5) - 도원욱 담임목사",
+"date": "2025-01-01",
+"views": 0,
+"bible": "느헤미야 1:1~5",
+"preacher": "담임목사",
+"youtube": [
+"f-R5JhYYexc"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 900000383,
+"title": "2025년 1월 1일 엑소더스 2부 - God's Ambassadors (사도행전 1:8) - 드러머 리노",
+"date": "2025-01-01",
+"views": 0,
+"bible": "사도행전 1:8",
+"preacher": "",
+"youtube": [
+"-tNDWC_1JjY"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 900000384,
+"title": "2025년 1월 1일 엑소더스 3부 - 가정은 축복입니다 (빌립보서 2:6-8) - 장재기 목사",
+"date": "2025-01-01",
+"views": 0,
+"bible": "빌립보서 2:6-8",
+"preacher": "장재기 목사",
+"youtube": [
+"wI7Z2bPds3k"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 519156,
+"title": "2025년 1월 1일 엑소더스 3부 - 가정은 축복입니다 (빌립보서 2:6-8) - 장재기 목사",
+"date": "2025-01-01",
+"views": 855,
+"bible": "빌립보서 2:6-8",
+"preacher": "장재기 목사",
 "youtube": [],
 "body": "<p><div class='embed-container'></div></p>",
 "files": [],
@@ -6744,14 +6744,14 @@
 "images": []
 },
 {
-"seq": 900000160,
-"title": "[한성교회 송구영신예배]  FAITH JUMP_2022.12.31 | 3부",
+"seq": 900000158,
+"title": "[한성교회 송구영신예배]  FAITH JUMP_2022.12.31 | 1부 옹기장이",
 "date": "2022-12-31",
 "views": 0,
 "bible": "",
 "preacher": "",
 "youtube": [
-"SvHpkcI_bBs"
+"e6LTdkZrBwA"
 ],
 "body": "",
 "files": [],
@@ -6772,14 +6772,14 @@
 "images": []
 },
 {
-"seq": 900000158,
-"title": "[한성교회 송구영신예배]  FAITH JUMP_2022.12.31 | 1부 옹기장이",
+"seq": 900000160,
+"title": "[한성교회 송구영신예배]  FAITH JUMP_2022.12.31 | 3부",
 "date": "2022-12-31",
 "views": 0,
 "bible": "",
 "preacher": "",
 "youtube": [
-"e6LTdkZrBwA"
+"SvHpkcI_bBs"
 ],
 "body": "",
 "files": [],
@@ -7710,14 +7710,14 @@
 "images": []
 },
 {
-"seq": 900000092,
-"title": "220101 한성교회 \"2022년 신년금식성회 EXODUS\" 3부 김병년 목사",
+"seq": 900000090,
+"title": "220101 한성교회 \"2022년 신년금식성회 EXODUS\" 1부 한혜성원장",
 "date": "2022-01-01",
 "views": 0,
 "bible": "",
-"preacher": "김병년 목사",
+"preacher": "한혜성원장",
 "youtube": [
-"vvvrn8sU3fk"
+"DPPmt-eLq9Q"
 ],
 "body": "",
 "files": [],
@@ -7738,14 +7738,14 @@
 "images": []
 },
 {
-"seq": 900000090,
-"title": "220101 한성교회 \"2022년 신년금식성회 EXODUS\" 1부 한혜성원장",
+"seq": 900000092,
+"title": "220101 한성교회 \"2022년 신년금식성회 EXODUS\" 3부 김병년 목사",
 "date": "2022-01-01",
 "views": 0,
 "bible": "",
-"preacher": "한혜성원장",
+"preacher": "김병년 목사",
 "youtube": [
-"DPPmt-eLq9Q"
+"vvvrn8sU3fk"
 ],
 "body": "",
 "files": [],
@@ -8466,20 +8466,6 @@
 "images": []
 },
 {
-"seq": 900000036,
-"title": "[한성교회 주일예배 5부 설교] 탕부 하나님의 기다림 - 2021. 02. 14.",
-"date": "2021-02-14",
-"views": 0,
-"bible": "",
-"preacher": "",
-"youtube": [
-"b42QtYXH7OU"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
 "seq": 900000035,
 "title": "[한성교회 주일예배 외부강사 설교] 큰 근심과 긴 고통에서 자유 - 2021. 02. 14.",
 "date": "2021-02-14",
@@ -8488,6 +8474,20 @@
 "preacher": "",
 "youtube": [
 "ORCheNTKs1c"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 900000036,
+"title": "[한성교회 주일예배 5부 설교] 탕부 하나님의 기다림 - 2021. 02. 14.",
+"date": "2021-02-14",
+"views": 0,
+"bible": "",
+"preacher": "",
+"youtube": [
+"b42QtYXH7OU"
 ],
 "body": "",
 "files": [],
@@ -8508,20 +8508,6 @@
 "images": []
 },
 {
-"seq": 900000033,
-"title": "2021년 1월 1일 엑소더스 3부 - 정월 초하루 (출 40:1,17) - 윤치영 목사",
-"date": "2021-01-01",
-"views": 0,
-"bible": "",
-"preacher": "윤치영 목사",
-"youtube": [
-"NF94K1RMmcE"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
 "seq": 900000031,
 "title": "2021년 1월 1일 엑소더스 1부 - 우리에게 닥친 고난과 하나님의 은혜 (렘 33:3) - 오은주 집사",
 "date": "2021-01-01",
@@ -8530,6 +8516,20 @@
 "preacher": "오은주 집사",
 "youtube": [
 "qTXQZLnf848"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
+"seq": 900000033,
+"title": "2021년 1월 1일 엑소더스 3부 - 정월 초하루 (출 40:1,17) - 윤치영 목사",
+"date": "2021-01-01",
+"views": 0,
+"bible": "",
+"preacher": "윤치영 목사",
+"youtube": [
+"NF94K1RMmcE"
 ],
 "body": "",
 "files": [],
@@ -8886,6 +8886,20 @@
 "images": []
 },
 {
+"seq": 900000002,
+"title": "[청년부 특강] 기독교 결혼관 - 임항재 목사",
+"date": "2015-09-16",
+"views": 0,
+"bible": "",
+"preacher": "임항재 목사",
+"youtube": [
+"8CeneaGcXxI"
+],
+"body": "",
+"files": [],
+"images": []
+},
+{
 "seq": 900000007,
 "title": "[가을말씀축제 ]  믿음  5부 시리즈 설교 E05  - 박정근 목사",
 "date": "2015-09-16",
@@ -8950,20 +8964,6 @@
 "preacher": "박정근 목사",
 "youtube": [
 "cB9GpYqJGWI"
-],
-"body": "",
-"files": [],
-"images": []
-},
-{
-"seq": 900000002,
-"title": "[청년부 특강] 기독교 결혼관 - 임항재 목사",
-"date": "2015-09-16",
-"views": 0,
-"bible": "",
-"preacher": "임항재 목사",
-"youtube": [
-"8CeneaGcXxI"
 ],
 "body": "",
 "files": [],

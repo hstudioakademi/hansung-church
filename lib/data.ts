@@ -44,6 +44,11 @@ export const listedBoards = (s: Section) => boardsOf(s).filter((x) => !HIDDEN.in
 const meta = (slug: string) => BOARDS.find((b) => b.slug === slug)!;
 /** 담임목사 말씀인지. 주일설교 칸에는 담임목사 말씀만 둔다. */
 const senior = (p: Post) => `${p.preacher} ${p.title}`.includes("도원욱");
+/** 제목 속 「n부」. 같은 날 예배는 1부부터 차례로 본다. */
+export const part = (t: string) => { const m = t.match(/(\d+)\s*부/); return m ? Number(m[1]) : 0; };
+/** 글 차례: 날짜가 새것부터, 같은 날은 1부·2부·3부 차례로. */
+export const byDate = (a: { date: string; title: string; seq: number }, b: { date: string; title: string; seq: number }) =>
+  b.date.localeCompare(a.date) || part(a.title) - part(b.title) || b.seq - a.seq;
 /** 금요성령집회와 특별새벽기도회는 담임목사 말씀이어도 특별집회에서 본다. */
 const weekday = (p: Post) => /금요성령집회|금요예배|특별새벽|특새|신년금식|말씀축제|행축콘퍼런스|아카데미/.test(p.title);
 /** 주일설교 칸에 둘 말씀. */
@@ -60,7 +65,7 @@ export function listFor(slug: string): { post: Post; meta: BoardMeta }[] {
   if (slug === "special")
     return [...["special", "friday", "dawn"].flatMap((s) => board(s).posts.map((post) => ({ post, meta: meta(s) }))),
             ...board("sunday").posts.filter((p) => !sundayOnly(p)).map((post) => ({ post, meta: meta("sunday") }))]
-      .sort((a, b) => b.post.date.localeCompare(a.post.date) || b.post.seq - a.post.seq);
+      .sort((a, b) => byDate(a.post, b.post));
   return board(slug).posts.map((post) => ({ post, meta: meta(slug) }));
 }
 
@@ -128,7 +133,7 @@ export function byPerson(name: string): { post: Post; meta: BoardMeta }[] {
 export function latest(slugs: string[], n: number) {
   return slugs
     .flatMap((s) => board(s).posts.slice(0, n).map((p) => ({ p, meta: BOARDS.find((b) => b.slug === s)! })))
-    .sort((a, b) => b.p.date.localeCompare(a.p.date) || b.p.seq - a.p.seq)
+    .sort((a, b) => byDate(a.p, b.p))
     .slice(0, n);
 }
 

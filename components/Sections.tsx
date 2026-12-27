@@ -4,7 +4,7 @@ import PageHero, { Wrap } from "./PageHero";
 import BoardList, { type Item } from "./BoardList";
 import LiveList from "./LiveList";
 import { ArrowUpRight, Download, Play } from "./Icons";
-import { BOARDS, board, boardsOf, listedBoards, listFor, shownIn, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
+import { BOARDS, board, boardsOf, listedBoards, listFor, shownIn, part, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
 import { bookOf } from "@/lib/bible";
 
 const toItem = (p: Post, m: BoardMeta, label?: string): Item => {
@@ -54,7 +54,7 @@ function LatestBanner() {
 export function Hub({ section }: { section: Section }) {
   const s = SECTION[section];
   const sermons = section === "tv"
-    ? boardsOf("tv").filter((m) => !m.slug.startsWith("praise") && m.slug !== "choir" && m.slug !== "story" && m.slug !== "event").flatMap((m) => board(m.slug).posts.map((p) => toItem(p, m, shownIn(m, p).name))).sort((a, b) => b.date.localeCompare(a.date))
+    ? boardsOf("tv").filter((m) => !m.slug.startsWith("praise") && m.slug !== "choir" && m.slug !== "story" && m.slug !== "event").flatMap((m) => board(m.slug).posts.map((p) => toItem(p, m, shownIn(m, p).name))).sort((a, b) => b.date.localeCompare(a.date) || part(a.board + a.title) - part(b.board + b.title))
     : [];
   return (
     <>

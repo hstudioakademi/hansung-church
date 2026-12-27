@@ -37,7 +37,7 @@ def run(dry=False):
             time.sleep(0.25)
         print(f'{d["name"]} {len(todo)}개 가운데 {got}개에 올린 날을 넣었다.', flush=True)
         if got and not dry:
-            d['posts'].sort(key=lambda q: (q.get('date', ''), int(q['seq']) if str(q['seq']).isdigit() else 0), reverse=True)
+            d['posts'].sort(key=Y.order, reverse=True)
             with open(p, 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(d, f, ensure_ascii=False, indent=0)
 

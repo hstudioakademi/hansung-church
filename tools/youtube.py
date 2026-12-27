@@ -137,6 +137,12 @@ PLAYLISTS = {
  'worship02_3': ('찬양대',      'PLX6gJOCo74oY'),
 }
 
+def order(p):
+    """글 차례. 날짜가 새것부터, 같은 날은 1부·2부·3부 차례로, 그 다음 글 번호가 큰 것부터."""
+    m = re.search(r'(\d+)\s*부', p.get('title', ''))
+    part = int(m.group(1)) if m else 0
+    return (p.get('date', ''), -part, int(p['seq']) if str(p['seq']).isdigit() else 0)
+
 def load(code):
     p = os.path.join(ROOT, 'data', f'{code}.json')
     return p, json.load(open(p, encoding='utf-8'))
@@ -175,7 +181,7 @@ def run(dry=False):
     if added and not dry:
         for code, (path, d) in changed.items():
             if not any(a[0] == d.get('name') for a in added): continue   # 안 바뀐 게시판은 그대로 둔다
-            d['posts'].sort(key=lambda p: (p.get('date', ''), int(p['seq']) if str(p['seq']).isdigit() else 0), reverse=True)
+            d['posts'].sort(key=order, reverse=True)
             with open(path, 'w', encoding='utf-8', newline='\n') as fp:   # tools/scrape.py 와 같은 모양으로
                 json.dump(d, fp, ensure_ascii=False, indent=0)
         print('\n넣었다.')
@@ -207,7 +213,7 @@ def run_playlists(dry=False, only=None):
         print(f'[{name}] 재생목록 {len(vids)}개 · 게시판에 없던 것 {new}개 · 날짜 없는 글 {nodate}개')
         total += new
         if new and not dry:
-            d['posts'].sort(key=lambda p: (p.get('date', ''), int(p['seq']) if str(p['seq']).isdigit() else 0), reverse=True)
+            d['posts'].sort(key=order, reverse=True)
             with open(path, 'w', encoding='utf-8', newline='\n') as fp:
                 json.dump(d, fp, ensure_ascii=False, indent=0)
     print(f'\n모두 {total}개' + ('  (넣지 않음)' if dry else '  넣었다.'))

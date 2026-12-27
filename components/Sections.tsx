@@ -4,12 +4,12 @@ import PageHero, { Wrap } from "./PageHero";
 import BoardList, { type Item } from "./BoardList";
 import LiveList from "./LiveList";
 import { ArrowUpRight, Download, Play } from "./Icons";
-import { BOARDS, board, boardsOf, listedBoards, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
+import { BOARDS, board, boardsOf, listedBoards, listFor, shownIn, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
 import { bookOf } from "@/lib/bible";
 
-const toItem = (p: Post, m: BoardMeta): Item => {
+const toItem = (p: Post, m: BoardMeta, label?: string): Item => {
   const t = niceTitle(p, m);
-  return { seq: p.seq, title: t.title, who: t.who, date: fmtDate(p.date), bible: p.bible, cover: cover(p), href: href(m, p.seq), video: !!p.youtube[0], book: bookOf(p.bible, p.title), board: m.name, yt: p.youtube[0] };
+  return { seq: p.seq, title: t.title, who: t.who, date: fmtDate(p.date), bible: p.bible, cover: cover(p), href: href(m, p.seq), video: !!p.youtube[0], book: bookOf(p.bible, p.title), board: label ?? m.name, yt: p.youtube[0] };
 };
 
 const SECTION = {
@@ -54,7 +54,7 @@ function LatestBanner() {
 export function Hub({ section }: { section: Section }) {
   const s = SECTION[section];
   const sermons = section === "tv"
-    ? boardsOf("tv").filter((m) => !m.slug.startsWith("praise") && m.slug !== "choir").flatMap((m) => board(m.slug).posts.map((p) => toItem(p, m))).sort((a, b) => b.date.localeCompare(a.date))
+    ? boardsOf("tv").filter((m) => !m.slug.startsWith("praise") && m.slug !== "choir").flatMap((m) => board(m.slug).posts.map((p) => toItem(p, m, shownIn(m, p).name))).sort((a, b) => b.date.localeCompare(a.date))
     : [];
   return (
     <>
@@ -119,8 +119,7 @@ export function Hub({ section }: { section: Section }) {
 export function BoardPage({ section, slug }: { section: Section; slug: string }) {
   const m = BOARDS.find((b) => b.slug === slug && b.section === section);
   if (!m) notFound();
-  const b = board(slug);
-  const items: Item[] = b.posts.map((p) => toItem(p, m));
+  const items: Item[] = listFor(slug).map((x) => toItem(x.post, x.meta, m.name));
   return (
     <>
       <PageHero en={m.section === "tv" ? "Hansung TV" : "Hansung life"} title={m.name} desc={m.blurb}

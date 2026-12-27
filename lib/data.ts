@@ -36,8 +36,29 @@ export function board(slug: string): BoardMeta & { posts: Post[] } {
 }
 
 export const boardsOf = (s: Section) => BOARDS.filter((b) => b.section === s && board(b.slug).posts.length);
-/** 목록에 보이는 게시판. 갤러리H는 지금 작품이 H-빌리지에 올라가므로 빼고, 옛 글 쪽은 그대로 둔다. */
-export const listedBoards = (s: Section) => boardsOf(s).filter((x) => x.slug !== "gallery");
+/** 메뉴에 보이는 게시판. 글 쪽은 그대로 두고 칸만 뺀다.
+ *  갤러리H는 작품이 H-빌리지에 올라가고, 금요설교·특새설교는 특별집회에서 함께 본다. */
+const HIDDEN = ["gallery", "friday", "dawn"];
+export const listedBoards = (s: Section) => boardsOf(s).filter((x) => !HIDDEN.includes(x.slug));
+
+const meta = (slug: string) => BOARDS.find((b) => b.slug === slug)!;
+/** 담임목사 말씀인지. 주일설교 칸에는 담임목사 말씀만 둔다. */
+const senior = (p: Post) => `${p.preacher} ${p.title}`.includes("도원욱");
+/** 그 글이 어느 칸에 묶여 보이는지. 주소는 글이 원래 있던 칸 그대로다. */
+export function shownIn(m: BoardMeta, p: Post): BoardMeta {
+  if (m.slug === "friday" || m.slug === "dawn") return meta("special");
+  if (m.slug === "sunday" && !senior(p)) return meta("special");
+  return m;
+}
+/** 한 칸에 보여 줄 글. 특별집회는 주일 강단에 선 강사 말씀과 옛 금요·특새 설교까지 모은다. */
+export function listFor(slug: string): { post: Post; meta: BoardMeta }[] {
+  if (slug === "sunday") return board("sunday").posts.filter(senior).map((post) => ({ post, meta: meta("sunday") }));
+  if (slug === "special")
+    return [...["special", "friday", "dawn"].flatMap((s) => board(s).posts.map((post) => ({ post, meta: meta(s) }))),
+            ...board("sunday").posts.filter((p) => !senior(p)).map((post) => ({ post, meta: meta("sunday") }))]
+      .sort((a, b) => b.post.date.localeCompare(a.post.date) || b.post.seq - a.post.seq);
+  return board(slug).posts.map((post) => ({ post, meta: meta(slug) }));
+}
 
 export const ytThumb = (id: string, q: "hq" | "maxres" = "hq") => `https://i.ytimg.com/vi/${id}/${q}default.jpg`;
 

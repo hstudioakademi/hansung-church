@@ -11,7 +11,7 @@ export type Ministry = {
 
 export const MINISTRIES: Ministry[] = [
   { id: "nextgen", name: "차세대", en: "Next Gen", tagline: "영유아부부터 청소년부까지, 아이들이 자기 눈높이의 예배에서 하나님을 만납니다.",
-    worship: (n) => /영유아|유치|취학|청소년|캡틴|eKids|더브레이크/.test(n), roles: ["차세대", "영유아", "유치", "취학", "청소년", "중등", "고등", "교사양육", "가정사역", "아기학교", "패밀리"],
+    worship: (n) => /영유아|유치|취학|청소년|캡틴|eKids|더브레이크/.test(n), roles: ["차세대", "영유아", "유아", "유치", "취학", "청소년", "중등", "고등", "교사양육", "가정사역", "아기학교", "패밀리"],
     depts: [
       { name: "영유아부", age: "0~3세", match: /영유아/, photo: { seq: 521512, i: 5 } },
       { name: "유치부", age: "4~6세", match: /유치부/, photo: { seq: 521148, i: 3 } },

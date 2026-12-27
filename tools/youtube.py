@@ -81,7 +81,9 @@ def where(title):
     return None, '제목이 규칙에 맞지 않는다'
 
 DATE_PATS = [
-    (r'(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})',  False),   # 2026.12.20
+    (r'(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})', False),   # 2026.12.20 · 2022. 10.07
+    (r'(20\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일',  False),   # 2025년 1월 1일
+    (r'(?:^|[^\d:])(20\d{2})(\d{2})(\d{2})(?:\D|$)', False), # 20250202 5st sermon
     (r'_(20\d{2})(\d{2})(\d{2})(?:\D|$)',         False),   # _20261216
     (r'(?:^|[_\s])(\d{2})\.(\d{1,2})\.(\d{1,2})', True),    # 26.11.17
     (r'_(\d{2})(\d{2})(\d{2})(?:\D|$)',           True),    # _261216
@@ -123,6 +125,17 @@ def preacher(title):
     if re.search(ROLE, tail) or len(tail) <= 6:
         return re.sub(r'\s+', ' ', tail)
     return ''
+
+# 재생목록 하나가 게시판 한 칸이다. 2026-12-27에 홈페이지 칸 이름으로 새로 만든 것들.
+# 영상실장이 올릴 때 재생목록에만 넣으면 아래 --playlists 가 게시판으로 옮긴다.
+PLAYLISTS = {
+ 'worship01_1': ('주일설교',    'PLVVzPToqV69E'),
+ 'worship01_4': ('특별집회',    'PLA81xOkSOSto'),
+ 'worship01_5': ('청년예배설교', 'PLfeFDU7TH6Mc'),
+ 'worship02_1': ('주일찬양',    'PLZZ14CfZVU3Q'),
+ 'worship02_2': ('금요찬양',    'PLGsAhkM4LbSY'),
+ 'worship02_3': ('찬양대',      'PLX6gJOCo74oY'),
+}
 
 def load(code):
     p = os.path.join(ROOT, 'data', f'{code}.json')
@@ -168,7 +181,39 @@ def run(dry=False):
         print('\n넣었다.')
     return len(added)
 
-RECENT = '2026-07-01'      # 대조는 요즘 쓰는 제목 방식만 본다
+def run_playlists(dry=False, only=None):
+    """재생목록에 든 영상 가운데 게시판에 없는 것을 더한다. 날짜는 제목에서만 뽑는다."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import youtube_playlist as yp
+    total = 0
+    for code, (name, pid) in PLAYLISTS.items():
+        if only and code != only: continue
+        vids = yp.fetch(pid)
+        path, d = load(code)
+        have = {v for p in d['posts'] for v in (p.get('youtube') or [])}
+        seq = max([NEW_SEQ_FROM] + [int(p['seq']) for p in d['posts'] if str(p['seq']).isdigit()])
+        new = 0
+        for v in reversed(vids):                      # 재생목록은 최신이 위, 오래된 것부터 넣는다
+            if v['id'] in have: continue
+            seq += 1; new += 1
+            t = v['title']
+            d['posts'].append({
+                'seq': seq, 'title': t, 'date': when(t, ''), 'views': 0,
+                'bible': bible(t) if code in SERMON else '',
+                'preacher': preacher(t) if code in SERMON else '',
+                'youtube': [v['id']], 'body': '', 'files': [], 'images': [],
+            })
+        nodate = sum(1 for p in d['posts'] if not p.get('date'))
+        print(f'[{name}] 재생목록 {len(vids)}개 · 게시판에 없던 것 {new}개 · 날짜 없는 글 {nodate}개')
+        total += new
+        if new and not dry:
+            d['posts'].sort(key=lambda p: (p.get('date', ''), int(p['seq']) if str(p['seq']).isdigit() else 0), reverse=True)
+            with open(path, 'w', encoding='utf-8', newline='\n') as fp:
+                json.dump(d, fp, ensure_ascii=False, indent=0)
+    print(f'\n모두 {total}개' + ('  (넣지 않음)' if dry else '  넣었다.'))
+    return total
+
+RECENT = '2026-07-01'       # 대조는 요즘 쓰는 제목 방식만 본다
 
 def check():
     """이미 있는 글 제목으로 가르기·날짜·성경·설교자 뽑기를 대조한다."""
@@ -199,4 +244,7 @@ def check():
 
 if __name__ == '__main__':
     if '--check' in sys.argv: check()
+    elif '--playlists' in sys.argv:
+        only = next((a for a in sys.argv[1:] if a in PLAYLISTS), None)
+        run_playlists('--dry' in sys.argv, only)
     else: sys.exit(0 if run('--dry' in sys.argv) >= 0 else 1)

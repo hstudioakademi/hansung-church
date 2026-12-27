@@ -137,10 +137,10 @@ export function BoardPage({ section, slug }: { section: Section; slug: string })
   );
 }
 
-/** 섬기는 이들 한 사람 한 쪽씩 */
+/** 교역자 한 사람 한 쪽씩. 청지기는 설교 영상이 없어 만들지 않는다. */
 export function preacherParams() {
   const s = site();
-  const names = [...s.pastors, ...s.stewards].flatMap((g) => g.members).map((m) => plainName(m.name));
+  const names = s.pastors.flatMap((g) => g.members).map((m) => plainName(m.name));
   return [...new Set(names)].filter(Boolean).map((name) => ({ name }));
 }
 

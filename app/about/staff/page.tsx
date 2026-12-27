@@ -4,7 +4,7 @@ import { asset, site, plainName, type Person } from "@/lib/data";
 
 export const metadata = { title: "섬기는이들" };
 
-function Card({ m, big }: { m: Person; big?: boolean }) {
+function Card({ m, big, steward }: { m: Person; big?: boolean; steward?: boolean }) {
   const plain = plainName(m.name);
   return (
     <li className="group" data-reveal>
@@ -16,7 +16,7 @@ function Card({ m, big }: { m: Person; big?: boolean }) {
         <p className={`font-bold tracking-[-0.03em] ${big ? "text-2xl" : "text-lg"}`}>{m.name}</p>
         <p className="mt-1 text-sm text-slate">{m.role}</p>
         {m.email && <a href={`mailto:${m.email}`} className="mt-1 block truncate text-[13px] text-slate/80 hover:text-orange" style={{ fontFamily: "var(--font-display)" }}>{m.email}</a>}
-        <Link href={`/tv/preacher/${encodeURIComponent(plain)}/`} className="mt-3 inline-flex rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-bold hover:border-orange hover:text-orange">설교 영상</Link>
+        {!steward && <Link href={`/tv/preacher/${encodeURIComponent(plain)}/`} className="mt-3 inline-flex rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-bold hover:border-orange hover:text-orange">설교 영상</Link>}
       </div>
     </li>
   );
@@ -33,7 +33,7 @@ export default function Page() {
           <section key={g.group} aria-labelledby={`g${gi}`}>
             <h2 id={`g${gi}`} className="h-section mb-12 border-t border-dust pt-8 text-[clamp(1.6rem,2.6vw,2.2rem)]" data-reveal>{g.group}</h2>
             <ul className={`grid gap-x-6 gap-y-14 ${gi === 0 ? "sm:grid-cols-2 lg:mx-auto lg:max-w-3xl" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"}`}>
-              {g.members.map((m) => <Card key={m.name + m.photo} m={m} big={gi === 0} />)}
+              {g.members.map((m) => <Card key={m.name + m.photo} m={m} big={gi === 0} steward={gi >= s.pastors.length} />)}
             </ul>
           </section>
         ))}

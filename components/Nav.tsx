@@ -40,15 +40,15 @@ export default function Nav() {
       <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 sm:px-6 sm:pt-5 ${hidden && !open ? "-translate-y-[130%]" : ""}`}>
         <nav aria-label="주요 메뉴" className="mx-auto flex h-16 max-w-[1280px] items-center justify-between border border-ink bg-canvas/95 pl-5 pr-2 backdrop-blur-md sm:pl-7">
           <Link href="/" aria-label="한성교회 홈"><Logo className="h-8 sm:h-10" /></Link>
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-1 md:flex">
             {TOP.map(([t, h]) => {
               const sub = SUB[h];
               return (
                 <li key={h} className="group relative flex h-16 items-center">
                   {h.startsWith("http") ? (
-                    <a href={h} target="_blank" rel="noopener" className="inline-flex items-center gap-1 px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light">{t}<ArrowUpRight size={12} /></a>
+                    <a href={h} target="_blank" rel="noopener" className="inline-flex items-center gap-1 px-2.5 py-2 text-[12px] lg:px-4 font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light">{t}<ArrowUpRight size={12} /></a>
                   ) : (
-                    <Link href={h} className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
+                    <Link href={h} className={`px-2.5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] lg:px-4 transition-colors hover:bg-orange-light ${path?.startsWith(h) ? "bg-orange-light" : ""}`}>{t}</Link>
                   )}
                   {sub && (
                     <div className="invisible absolute left-0 top-full z-10 w-56 border border-ink bg-canvas opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">

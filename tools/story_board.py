@@ -1,13 +1,18 @@
 # -*- coding: utf-8 -*-
-"""유튜브 「한성이야기」 재생목록을 게시판 자료(data/story.json)로 만든다.
-    python -X utf8 tools/story_board.py
+"""유튜브 재생목록을 게시판 자료(data/*.json)로 만든다.
+    python -X utf8 tools/story_board.py          전부
+    python -X utf8 tools/story_board.py story    하나만
 재생목록이 바뀌면 다시 돌린다. 날짜는 제목 끝의 숫자에서 읽고, 없으면 비워 둔다.
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from youtube_playlist import fetch
 
-PLAYLIST = "PLax91QpCgwn255NRijiacTJvoj9DjW70W"
+# 게시판 슬러그: (이름, 재생목록 id)
+PLAYLISTS = {
+    "story": ("한성이야기", "PLax91QpCgwn255NRijiacTJvoj9DjW70W"),
+    "event": ("행사", "PLax91QpCgwn0qUJAHtEyeVVZYPoL7l16B"),
+}
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 def ymd(y, m, d):
@@ -30,24 +35,42 @@ def find_date(t):
     return ""
 
 def nice(t):
-    t = re.sub(r"^\s*(한성이야기|한성교회 이야기|한성 이야기)\s*[-–—]?\s*", "", t.strip())
-    t = re.sub(r"[_\s]*\d{2}[.\-]\d{2}[.\-]\d{2}\s*$", "", t)
-    t = re.sub(r"[_\s]*\d{6,8}\s*$", "", t).strip(" _-")
-    m = re.fullmatch(r"\[([^\[\]]+)\]", t)
-    if m: t = m.group(1).strip()
-    return t or "한성이야기"
+    """제목에서 되풀이되는 말과 날짜 숫자를 턴다."""
+    t = re.sub(r"^\s*(한성이야기|한성교회 이야기|한성 이야기)\s*[-\u2013\u2014]?\s*", "", t.strip())
+    for q in "'\"\u201c\u201d\u2018\u2019": t = t.replace(q, "")
+    t = re.sub(r"[(\uff08]\s*\d{4}\s*[.\-]\s*\d{1,2}\s*[.\-][^)\uff09]*[)\uff09]", " ", t)
+    t = re.sub(r"[_\s]*\d{4}[.\-]\d{1,2}[.\-]\d{1,2}(?!\d)", " ", t)
+    t = re.sub(r"[_\s]*\d{2}[.\-]\d{1,2}[.\-]\d{1,2}(?!\d)", " ", t)
+    t = re.sub(r"[_\s]*\d{6,8}(?!\d)", " ", t)
+    t = t.replace("_", " ")
+    t = re.sub(r"\s*1분\s*영상\s*", " ", t)
+    m = re.search(r"^(.*\S)\s*\[([^\[\]]+)\]\s*$", t)   # 끝 대괄호가 앞말을 되풀이하면 통째로 버린다
+    if m:
+        head = m.group(1)
+        key = re.sub(r"후기영상|후기", "", m.group(2)).strip()
+        hs, ks = set(re.sub(r"\W", "", head)), set(re.sub(r"\W", "", key))
+        t = head if not ks or len(ks & hs) / len(ks) >= 0.55 else head + " " + key
+    t = t.replace("[", " ").replace("]", " ")
+    t = re.sub(r"후기영상|후기", " ", t)
+    t = re.sub(r"\s+", " ", t).strip(" _-\u00b7,")
+    seen, out = set(), []
+    for w in t.split(" "):                                 # 같은 토막은 한 번만
+        k = re.sub(r"\W", "", w)
+        if k and k in seen: continue
+        if k: seen.add(k)
+        out.append(w)
+    return " ".join(out).strip(" _-\u00b7,") or "한성이야기"
 
-def main():
-    vids = fetch(PLAYLIST)
+def build(slug, name, pid):
+    vids = fetch(pid)
     n = len(vids)
-    posts = []
-    for i, v in enumerate(vids):
-        posts.append({"seq": n - i, "title": nice(v["title"]), "date": find_date(v["title"]),
-                      "views": 0, "bible": "", "preacher": "", "youtube": [v["id"]],
-                      "body": "", "files": [], "images": []})
-    out = {"code": "story", "name": "한성이야기", "group": "한성TV", "posts": posts}
-    with open(os.path.join(ROOT, "data", "story.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    print("한성이야기", n, "편 / 날짜 있는 것", sum(1 for p in posts if p["date"]))
+    posts = [{"seq": n - i, "title": nice(v["title"]), "date": find_date(v["title"]),
+              "views": 0, "bible": "", "preacher": "", "youtube": [v["id"]],
+              "body": "", "files": [], "images": []} for i, v in enumerate(vids)]
+    with open(os.path.join(ROOT, "data", slug + ".json"), "w", encoding="utf-8") as f:
+        json.dump({"code": slug, "name": name, "group": "한성TV", "posts": posts}, f, ensure_ascii=False, indent=1)
+    print(name, n, "편 / 날짜 있는 것", sum(1 for p in posts if p["date"]))
 
-main()
+only = sys.argv[1] if len(sys.argv) > 1 else None
+for slug, (name, pid) in PLAYLISTS.items():
+    if only in (None, slug): build(slug, name, pid)

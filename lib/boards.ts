@@ -13,6 +13,7 @@ export const BOARDS: BoardMeta[] = [
   { slug: "friday", code: "worship01_2", name: "금요설교", section: "tv", kind: "video", blurb: "금요성령집회 지난 말씀" },
   { slug: "dawn", code: "special02", name: "특새설교", section: "tv", kind: "video", blurb: "특별새벽기도회 지난 말씀" },
   { slug: "story", code: "story", name: "한성이야기", section: "tv", kind: "video", blurb: "행사와 선교, 새가족을 담은 후기 영상" },
+  { slug: "event", code: "event", name: "행사", section: "tv", kind: "video", blurb: "발표회와 수련회, 집회 실황" },
   { slug: "praise-sunday", code: "worship02_1", name: "주일찬양", section: "tv", kind: "video", blurb: "주일예배 실황 찬양" },
   { slug: "praise-friday", code: "worship02_2", name: "금요찬양", section: "tv", kind: "video", blurb: "금요성령집회 찬양" },
   { slug: "choir", code: "worship02_3", name: "찬양대", section: "tv", kind: "video", blurb: "주일예배 찬양대 찬양" },

@@ -2,7 +2,7 @@
 """유튜브 재생목록의 영상 목록을 가져온다. 키 없이 공개 페이지만 읽는다.
     python -X utf8 tools/youtube_playlist.py <재생목록ID> > out.json
 """
-import json, re, sys, urllib.request
+import json, re, sys, unicodedata, urllib.request
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 
@@ -20,17 +20,18 @@ def walk(o, key):
         for v in o: yield from walk(v, key)
 
 def videos(data):
+    """제목은 NFC로 맞춘다. 유튜브 제목에 조합형 한글이 섞여 들어온다."""
     out = []
     for r in walk(data, "playlistVideoRenderer"):
         vid = r.get("videoId")
         t = r.get("title", {})
         title = t.get("simpleText") or "".join(x.get("text", "") for x in t.get("runs", []))
-        if vid and title: out.append({"id": vid, "title": title})
+        if vid and title: out.append({"id": vid, "title": unicodedata.normalize("NFC", title)})
     for r in walk(data, "lockupViewModel"):
         vid = r.get("contentId")
         md = r.get("metadata", {}).get("lockupMetadataViewModel", {})
         title = md.get("title", {}).get("content", "")
-        if vid and title and len(vid) == 11: out.append({"id": vid, "title": title})
+        if vid and title and len(vid) == 11: out.append({"id": vid, "title": unicodedata.normalize("NFC", title)})
     return out
 
 def tokens(data):

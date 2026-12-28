@@ -115,7 +115,7 @@
     },
     {
      "name": "오훈열 목사",
-     "role": "양육훈련부, 문화홍보부",
+     "role": "양육훈련부",
      "email": "dhgnsduf@naver.com",
      "photo": "media/static/man/ohhunyeol.webp",
      "sermons": {
@@ -135,7 +135,7 @@
     },
     {
      "name": "유희준 목사",
-     "role": "9교구, 순장교육부",
+     "role": "9교구",
      "email": "930heejun@gmail.com",
      "photo": "media/static/man/yooheejun.webp",
      "sermons": {
@@ -145,7 +145,7 @@
     },
     {
      "name": "최성일 목사",
-     "role": "전도선교부, 지원팀",
+     "role": "전도선교부",
      "email": "seongil1986@gmail.com",
      "photo": "media/static/man/choeseongil.webp",
      "sermons": {
@@ -155,7 +155,7 @@
     },
     {
      "name": "엄총명 목사",
-     "role": "4교구, 목양출판부",
+     "role": "4교구",
      "email": "eomchong@icloud.com",
      "photo": "media/static/man/eomchongmyeong.webp",
      "sermons": {
@@ -165,7 +165,7 @@
     },
     {
      "name": "최양지 목사",
-     "role": "1교구, 복지부",
+     "role": "1교구",
      "email": "choi443@naver.com",
      "photo": "media/static/man/choeyangji.webp",
      "sermons": {
@@ -175,7 +175,7 @@
     },
     {
      "name": "윤호영 목사",
-     "role": "3교구, 강단기도부",
+     "role": "3교구",
      "email": "skdi8291@naver.com",
      "photo": "media/static/man/yunhoyeong.webp",
      "sermons": {
@@ -185,7 +185,7 @@
     },
     {
      "name": "권순일 목사",
-     "role": "6교구, 훈련부",
+     "role": "6교구",
      "email": "gattusso@naver.com",
      "photo": "media/static/man/kwonsunil.webp",
      "sermons": {
@@ -195,70 +195,70 @@
     },
     {
      "name": "강요한 목사",
-     "role": "10교구, 전도지원부",
+     "role": "10교구",
      "email": "teddytigers2@naver.com",
      "photo": "media/static/man/kangyohan.webp",
      "sermons": null
     },
     {
      "name": "신명기 목사",
-     "role": "청년부, 리더훈련부",
+     "role": "청년부",
      "email": "smk941129@gmail.com",
      "photo": "media/static/man/sinmyeonggi.webp",
      "sermons": null
     },
     {
      "name": "이도현 목사",
-     "role": "취학부, 차세대행축부",
+     "role": "취학부",
      "email": "ehgus6127@naver.com",
      "photo": "media/static/man/leedohyeon.webp",
      "sermons": null
     },
     {
      "name": "정요한 목사",
-     "role": "5교구, 성례부",
+     "role": "5교구",
      "email": "memorida@naver.com",
      "photo": "media/static/man/jeongyohan.webp",
      "sermons": null
     },
     {
      "name": "김신영 목사",
-     "role": "2교구, 수석지원부",
+     "role": "2교구",
      "email": "oratio0108@gmail.com",
      "photo": "media/static/man/ksy.webp",
      "sermons": null
     },
     {
      "name": "조경남 목사",
-     "role": "청년부, 문화사역부",
+     "role": "청년부",
      "email": "joystyle91@gmail.com",
      "photo": "media/static/man/jkn.webp",
      "sermons": null
     },
     {
      "name": "이지운 목사",
-     "role": "청년부, 예배찬양부",
+     "role": "청년부",
      "email": "wldns3752@gmail.com",
      "photo": "media/static/man/ljw.webp",
      "sermons": null
     },
     {
      "name": "김예훈 목사",
-     "role": "청년부, 청년행축부",
+     "role": "청년부",
      "email": "yehoon911@gmail.com",
      "photo": "media/static/man/kimyehoon.webp",
      "sermons": null
     },
     {
      "name": "장성경 목사",
-     "role": "중등부, 교사양육부",
+     "role": "중등부",
      "email": "dndql941022@gmail.com",
      "photo": "media/static/man/jangseonggyeong.webp",
      "sermons": null
     },
     {
      "name": "조웅비 목사",
-     "role": "청년부, 리더양육부",
+     "role": "청년부",
      "email": "dndql941022@gmail.com",
      "photo": "media/static/man/jwb.webp",
      "sermons": null
@@ -270,7 +270,7 @@
    "members": [
     {
      "name": "정승환 강도사",
-     "role": "8교구, 찬양사역부",
+     "role": "8교구",
      "email": "",
      "photo": "media/static/man/jeongseunghwan.webp",
      "sermons": null
@@ -289,7 +289,7 @@
     },
     {
      "name": "전보름 전도사",
-     "role": "청년부, 청년영성부",
+     "role": "청년부",
      "email": "jbr0196@naver.com",
      "photo": "media/static/man/jeonboreum.webp",
      "sermons": null
@@ -303,28 +303,28 @@
     },
     {
      "name": "신미영 전도사",
-     "role": "유치부, 가정사역부",
+     "role": "유치부",
      "email": "",
      "photo": "media/static/man/smy.webp",
      "sermons": null
     },
     {
      "name": "류세현 전도사",
-     "role": "취학부, 소망대학",
+     "role": "취학부",
      "email": "qazwsxlel@naver.com",
      "photo": "media/static/man/rsh.webp",
      "sermons": null
     },
     {
      "name": "김지환 전도사",
-     "role": "청년부, 상담사역부",
+     "role": "청년부",
      "email": "jihwantim@gmail.com",
      "photo": "media/static/man/kimjihwan.webp",
      "sermons": null
     },
     {
      "name": "이예지 전도사",
-     "role": "영아부, 아기학교부",
+     "role": "영아부",
      "email": "tete2233@naver.com",
      "photo": "media/static/man/lyj.webp",
      "sermons": null
@@ -336,14 +336,14 @@
    "members": [
     {
      "name": "박바울 전도사",
-     "role": "청소년부, 차세대새가족부",
+     "role": "청소년부",
      "email": "ppo0802@naver.com",
      "photo": "media/static/man/parkpaul.webp",
      "sermons": null
     },
     {
      "name": "임정현 전도사",
-     "role": "청년부, 청년새가족부",
+     "role": "청년부",
      "email": "dkssud2521@naver.com",
      "photo": "media/static/man/imjeonghyeon.webp",
      "sermons": null
@@ -357,7 +357,7 @@
     },
     {
      "name": "김영현 전도사",
-     "role": "취학부, 차세대훈련부",
+     "role": "취학부",
      "email": "dudgustml@naver.com",
      "photo": "media/static/man/kyh2_260720.webp",
      "sermons": null
@@ -383,7 +383,7 @@
     },
     {
      "name": "이슬 간사",
-     "role": "청년부, 문화홍보부",
+     "role": "청년부",
      "email": "",
      "photo": "media/static/man/leeseul.webp",
      "sermons": null

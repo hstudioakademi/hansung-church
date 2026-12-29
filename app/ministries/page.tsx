@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PageHero, { Wrap } from "@/components/PageHero";
 import { ArrowUpRight } from "@/components/Icons";
-import { asset, site, board, href, BOARDS } from "@/lib/data";
+import { asset, site, board, href, cover, fmtDate, BOARDS } from "@/lib/data";
 import { MINISTRIES } from "@/lib/ministries";
 
 export const metadata = { title: "부서 소개" };
@@ -20,6 +20,8 @@ export default function Page() {
   const rows = Object.values(s.worship).flat();
   const staff = s.pastors.flatMap((g) => g.members).filter((m) => !/원로목사|담임목사/.test(m.name));
   const photoMeta = BOARDS.find((b) => b.slug === "notice")!;
+  const darakMeta = BOARDS.find((b) => b.slug === "darak")!;
+  const darak = board("darak").posts;
   const photoOf = (ph?: { seq: number; i: number }) => {
     if (!ph) return null;
     const p = board("notice").posts.find((x) => x.seq === ph.seq);
@@ -121,6 +123,38 @@ export default function Page() {
                   </div>
                 )}
               </div>
+              {m.id === "adult" && darak.length > 0 && (
+                <div className="mt-14" data-reveal>
+                  <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-2 border-ink pt-8">
+                    <div>
+                      <h3 className="h-section text-[clamp(1.6rem,2.6vw,2.2rem)]">다락방 교안</h3>
+                      <p className="mt-2 text-slate">이번 주 다락방에서 나눌 본문과 질문입니다 · {darak.length}건</p>
+                    </div>
+                    <Link href={href(darakMeta)} className="pill pill-line !py-2.5 text-sm">교안 전체 보기 <ArrowUpRight size={15} /></Link>
+                  </div>
+                  <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    {darak.slice(0, 4).map((p) => {
+                      const c = cover(p);
+                      return (
+                        <li key={p.seq}>
+                          <Link href={href(darakMeta, p.seq)} className="group block">
+                            <div className="relative mb-4 aspect-[4/5] overflow-hidden border border-ink bg-ghost">
+                              {c ? (
+                                /* eslint-disable-next-line @next/next/no-img-element */
+                                <img src={asset(c)} alt="" loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                              ) : (
+                                <span className="grid h-full place-items-center px-4 text-center text-[13px] font-bold text-slate">교안 내려받기</span>
+                              )}
+                            </div>
+                            <p className="text-[12px] font-bold tabular-nums text-slate">{fmtDate(p.date)}</p>
+                            <p className="mt-1 font-bold leading-snug group-hover:underline">{p.title}</p>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </section>
           );
         })}

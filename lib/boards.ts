@@ -19,7 +19,7 @@ export const BOARDS: BoardMeta[] = [
   { slug: "choir", code: "worship02_3", name: "찬양대", section: "tv", kind: "video", blurb: "주일예배 찬양대 찬양" },
   { slug: "notice", code: "community01", name: "소식", section: "life", kind: "text", blurb: "교회의 새 소식과 안내, 행사와 일상의 순간들" },
   { slug: "bulletin", code: "intro04", name: "교회주보", section: "life", kind: "photo", blurb: "매주 발행하는 한성교회 주보" },
-  { slug: "darak", code: "darak01", name: "다락방", section: "life", kind: "photo", blurb: "다락방 교안과 모임 자료" },
+  { slug: "darak", code: "darak01", name: "다락방 교안", section: "life", kind: "photo", blurb: "이번 주 다락방에서 나눌 본문과 질문" },
   { slug: "dawn-grace", code: "special01", name: "특새은혜나눔", section: "life", kind: "text", blurb: "특별새벽기도회 은혜 나눔" },
   { slug: "gallery", code: "gallery01", name: "갤러리H", section: "life", kind: "photo", blurb: "교회 안 작은 미술관" },
 ];
@@ -36,6 +36,6 @@ export const VILLAGE = "https://hansung-h-village.netlify.app/";
 export const MENU: { title: string; en: string; items: [string, string][] }[] = [
   { title: "교회안내", en: "About", items: [["담임목사 소개", "/about/"], ["섬기는이들", "/about/staff/"], ["부서 소개", "/ministries/"], ["예배안내", "/worship/"], ["교회주보", "/life/bulletin/"], ["온라인헌금", "/giving/"], ["오시는길", "/location/"], ["새가족 등록", "/newcomer/"]] },
   { title: "한성TV", en: "Watch", items: BOARDS.filter((b) => b.section === "tv" && !["friday", "dawn"].includes(b.slug)).map((b) => [b.name, href(b)] as [string, string]) },
-  { title: "한성LIFE", en: "Life", items: BOARDS.filter((b) => b.section === "life" && !["bulletin", "gallery"].includes(b.slug)).map((b) => [b.name, href(b)] as [string, string]) },
+  { title: "한성LIFE", en: "Life", items: BOARDS.filter((b) => b.section === "life" && !["bulletin", "gallery", "darak"].includes(b.slug)).map((b) => [b.name, href(b)] as [string, string]) },
   { title: "함께", en: "Together", items: [["예배생방송", "/live/"], ["H-빌리지", VILLAGE]] },
 ];

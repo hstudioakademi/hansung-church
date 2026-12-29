@@ -38,7 +38,7 @@ export function board(slug: string): BoardMeta & { posts: Post[] } {
 export const boardsOf = (s: Section) => BOARDS.filter((b) => b.section === s && board(b.slug).posts.length);
 /** 메뉴에 보이는 게시판. 글 쪽은 그대로 두고 칸만 뺀다.
  *  갤러리H는 작품이 H-빌리지에 올라가고, 금요설교·특새설교는 특별집회에서 함께 본다. */
-const HIDDEN = ["gallery", "friday", "dawn"];
+const HIDDEN = ["gallery", "friday", "dawn", "darak"];  // 다락방 교안은 부서 소개 「교구·다락방」에서 본다
 export const listedBoards = (s: Section) => boardsOf(s).filter((x) => !HIDDEN.includes(x.slug));
 
 const meta = (slug: string) => BOARDS.find((b) => b.slug === slug)!;

@@ -3,19 +3,28 @@
 
 셋을 뺀다 — 일부공개(주소를 아는 사람만 본다), 라이브 실황, 볼 수 없는 것(비공개·삭제).
 한 번 확인한 영상은 tools/_video_state.json 에 적어 두고 다시 묻지 않는다.
-다만 게시판마다 맨 위 30편은 늘 다시 확인한다. 올린 뒤에 일부공개나 비공개로 바뀌는 일이 있다.
+다만 최근 45날 글은 늘 다시 확인한다. 올린 뒤에 일부공개나 비공개로 바뀌는 일이 있다.
+--all 을 주면 옛 글까지 전부 다시 확인한다(열 몇 분 걸린다).
 
   python -X utf8 tools/hide_unlisted.py --dry   몇 편인지 세기만
   python -X utf8 tools/hide_unlisted.py         뺀다
 """
-import glob, io, json, os, sys, time
+import datetime, glob, io, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import youtube as Y                     # stdout 을 utf-8 로 감싼다
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RECHECK = 30                            # 게시판마다 맨 위 몇 편을 늘 다시 볼지
+RECHECK_DAYS = 45                       # 최근 몇 날 글을 늘 다시 볼지 (뒤에 비공개로 바뀌는 일이 있다)
+KEEP_LIVE = {'story.json', 'event.json'}  # 한성이야기·행사는 실황 그대로가 글감이다
 
-def run(dry=False):
+def fresh(p):
+    """최근 글인지. 날짜가 없으면 최근으로 본다."""
+    d = p.get('date') or ''
+    if not d: return True
+    try: return (datetime.date.today() - datetime.date(*map(int, d.split('-')))).days <= RECHECK_DAYS
+    except Exception: return True
+
+def run(dry=False, every=False):
     memo = Y.states()
     n0 = len(memo)
     total = 0
@@ -23,12 +32,14 @@ def run(dry=False):
         if os.path.basename(f) == 'site.json': continue
         d = json.load(io.open(f, encoding='utf-8'))
         if 'posts' not in d: continue
+        live_ok = os.path.basename(f) in KEEP_LIVE
         keep, drop = [], []
-        for i, p in enumerate(d['posts']):
+        for p in d['posts']:
             vids = p.get('youtube') or []
             if not vids:
                 keep.append(p); continue
-            if Y.live_title(p.get('title')) or Y.hidden(vids[0], memo, again=(i < RECHECK)):
+            if (not live_ok and Y.live_title(p.get('title'))) \
+               or Y.hidden(vids[0], memo, again=(every or fresh(p))):
                 drop.append(p)
             else:
                 keep.append(p)
@@ -47,4 +58,4 @@ def run(dry=False):
     print(f'영상 {len(memo) - n0}편을 새로 확인했다.')
 
 if __name__ == '__main__':
-    run('--dry' in sys.argv)
+    run('--dry' in sys.argv, '--all' in sys.argv)

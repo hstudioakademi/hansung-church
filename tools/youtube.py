@@ -10,7 +10,7 @@
 
 제목 쓰는 방식이 바뀌면 엉뚱한 게시판으로 가거나 건너뛴다. RULES 를 고치면 된다.
 """
-import io, json, os, re, sys, urllib.request
+import io, json, os, re, sys, urllib.error, urllib.request
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -156,6 +156,17 @@ def live_title(t):
     return ('[행복한 한성교회]' in t and '(' not in t
             and not re.search(r'목사|전도사|간사|선교사|교수', t))
 
+def gone(vid):
+    """정말 비공개·삭제인지 oEmbed 로 확인한다. True(볼 수 없다)/False(볼 수 있다)/None(모름)"""
+    u = 'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + vid
+    try:
+        urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read()
+        return False
+    except urllib.error.HTTPError as e:
+        return True if e.code in (400, 401, 403, 404) else None
+    except Exception:
+        return None
+
 def hidden(vid, memo, again=False):
     """홈페이지에 두지 않을 영상이면 True.
     둘을 뺀다 — 일부공개(주소를 아는 사람만 본다), 볼 수 없는 것(비공개·삭제).
@@ -168,7 +179,12 @@ def hidden(vid, memo, again=False):
     except Exception:
         return memo.get(vid)
     st = re.search(r'"status":"([A-Z_]+)"', h)
-    if st and st.group(1) != 'OK':              # 비공개·삭제·로그인 필요
+    if st and st.group(1) in ('LOGIN_REQUIRED', 'ERROR'):
+        # 깃허브 서버에서 물으면 유튜브가 공개 영상에도 「로그인하세요」를 준다(봇 막기).
+        # 2026-12-29에 이것을 비공개로 알고 최근 글 152편을 지웠다. 그래서 한 번 더 확인하고, 모르면 그대로 둔다.
+        if gone(vid) is not True: return memo.get(vid)
+        memo[vid] = True
+    elif st and st.group(1) != 'OK':
         memo[vid] = True
     else:
         m = re.search(r'"isUnlisted":(true|false)', h)
@@ -245,7 +261,7 @@ def run_playlists(dry=False, only=None):
         skipped = 0
         for v in reversed(vids):                      # 재생목록은 최신이 위, 오래된 것부터 넣는다
             if v['id'] in have: continue
-            if live_title(v['title']) or hidden(v['id'], memo):
+            if live_title(v['title']) or hidden(v['id'], memo) is not False:   # 확인 못 한 것도 넣지 않는다 (공개 영상은 RSS로 들어온다)
                 skipped += 1; continue             # 라이브 실황·일부공개·비공개는 홈페이지에 두지 않는다
             seq += 1; new += 1
             t = v['title']

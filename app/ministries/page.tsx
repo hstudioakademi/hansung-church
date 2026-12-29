@@ -19,12 +19,12 @@ export default function Page() {
   const s = site();
   const rows = Object.values(s.worship).flat();
   const staff = s.pastors.flatMap((g) => g.members).filter((m) => !/원로목사|담임목사/.test(m.name));
-  const photoMeta = BOARDS.find((b) => b.slug === "notice")!;
+  const photoMeta = BOARDS.find((b) => b.slug === "photo")!;
   const darakMeta = BOARDS.find((b) => b.slug === "darak")!;
   const darak = board("darak").posts;
   const photoOf = (ph?: { seq: number; i: number }) => {
     if (!ph) return null;
-    const p = board("notice").posts.find((x) => x.seq === ph.seq);
+    const p = board("photo").posts.find((x) => x.seq === ph.seq);
     const img = p?.images[ph.i] ?? p?.images[0];
     return p && img ? { src: asset(img), title: p.title.replace(/\(\d+\)$/, "").trim(), href: href(photoMeta, p.seq) } : null;
   };

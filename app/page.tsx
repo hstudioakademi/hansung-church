@@ -39,12 +39,12 @@ export default function Home() {
     const b = board(slug); const p = b.posts.find((x) => x.youtube[0])!;
     return { p, meta: b, t: niceTitle(p, b) };
   });
-  const photo = board("notice").posts.find((p) => cover(p))!;
+  const photo = board("photo").posts.find((p) => cover(p))!;
   const bulletin = board("bulletin").posts[0];
   const notices = board("notice").posts.slice(0, 3);
   const g = s.greeting;
   // 이번 시즌: 이미지가 있는 최근 공지·행사 글 (VOUS Calendar 구조)
-  const season = latest(["notice", "darak"], 30)
+  const season = latest(["notice", "photo"], 30)
     .filter(({ p }) => cover(p))
     .slice(0, 8)
     .map(({ p, meta }) => ({ title: niceTitle(p, meta).title, date: fmtDate(p.date), board: meta.name, href: href(meta, p.seq), cover: cover(p)!, cta: meta.slug === "notice" ? "안내 보기" : "자세히" }));
@@ -284,12 +284,12 @@ export default function Home() {
           <Link href="/life/" className="pill pill-line" data-reveal>한성LIFE 전체 <ArrowUpRight /></Link>
         </div>
         <div className="grid grid-flow-dense auto-rows-[260px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href={href(BOARDS.find((b) => b.slug === "notice")!, photo.seq)} className="group relative overflow-hidden rounded-none bg-ink sm:col-span-2 lg:row-span-2" data-reveal>
+          <Link href={href(BOARDS.find((b) => b.slug === "photo")!, photo.seq)} className="group relative overflow-hidden rounded-none bg-ink sm:col-span-2 lg:row-span-2" data-reveal>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cover(photo) ?? img("hall")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-canvas">
-              <p className="eyebrow mb-3 text-canvas/70">소식 · {fmtDate(photo.date)}</p>
+              <p className="eyebrow mb-3 text-canvas/70">사진첩 · {fmtDate(photo.date)}</p>
               <p className="max-w-lg text-2xl font-bold tracking-[-0.03em] sm:text-3xl">{photo.title}</p>
             </div>
           </Link>

@@ -15,6 +15,7 @@ import youtube as Y                     # stdout 을 utf-8 로 감싼다
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECHECK_DAYS = 45                       # 최근 몇 날 글을 늘 다시 볼지 (뒤에 비공개로 바뀌는 일이 있다)
+MAX_DROP = 10                           # 한 게시판에서 이보다 많이 빠지려 하면 확인이 잘못된 것으로 보고 그 게시판은 건드리지 않는다
 KEEP_LIVE = {'story.json', 'event.json'}  # 한성이야기·행사는 실황 그대로가 글감이다
 
 def fresh(p):
@@ -45,6 +46,9 @@ def run(dry=False, every=False):
                 keep.append(p)
             if len(memo) % 25 == 0: Y.save_states(memo)
             time.sleep(0.15)
+        if len(drop) > MAX_DROP and not every:
+            print(f'[{d.get("name")}] {len(drop)}편이 한꺼번에 빠지려 해서 그대로 둔다. 맞다면 --all 로 돌린다.', flush=True)
+            continue
         if drop:
             total += len(drop)
             print(f'[{d.get("name")}] {len(drop)}편 뺀다 (남는 글 {len(keep)}편)', flush=True)

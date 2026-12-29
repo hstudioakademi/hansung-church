@@ -3,7 +3,7 @@ import { latest, niceTitle, href } from "@/lib/data";
 
 // SOUL Church의 하단 고정 바 구조: 예배시간 | 생방송 | 흐르는 소식
 export default function ServiceBar() {
-  const news = latest(["notice", "bulletin"], 6);
+  const news = latest(["news", "notice", "bulletin"], 6);
   const ticker = news.map(({ p, meta }) => ({ t: niceTitle(p, meta).title, h: href(meta, p.seq) }));
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 sm:px-6 sm:pb-5">

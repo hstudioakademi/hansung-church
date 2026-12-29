@@ -25,7 +25,7 @@ API = SITE + '/api/library'
 SEQ0 = 900000                       # 빌리지에서 온 글의 번호는 90만부터
 
 WHERE = {                           # 빌리지 메뉴 → 홈페이지 칸
-    'newsletter': 'community01',    # 소식
+    'newsletter': 'news01',         # 소식
     'darak': 'darak01',             # 다락방 교안
 }
 

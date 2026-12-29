@@ -22,7 +22,7 @@ export const MINISTRIES: Ministry[] = [
       { name: "캡틴 워십", match: /캡틴/ },
       { name: "차세대 더브레이크워십", match: /더브레이크/ },
     ],
-    links: [["교회 소식", "/life/notice/"], ["교회학교 예배 시간", "/worship/#w1"]] },
+    links: [["교회 소식", "/life/news/"], ["교회학교 예배 시간", "/worship/#w1"]] },
   { id: "young", name: "청년", en: "Young Adults", tagline: "토요일 저녁과 주일 오후, 청년들이 함께 예배하고 말씀 안에서 자랍니다.",
     worship: (n) => /뉴웨이브|젊은이/.test(n), roles: ["청년"],
     links: [["청년예배 설교", "/tv/youth/"]] },

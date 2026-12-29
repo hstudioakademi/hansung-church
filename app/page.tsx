@@ -30,7 +30,7 @@ function Marquee({ words, ghost = false, reverse = false, speed = "40s", dot = "
 
 export default function Home() {
   const s = site();
-  const news = latest(["notice", "bulletin", "darak"], 5).map(({ p, meta }) => ({
+  const news = latest(["news", "notice", "bulletin"], 5).map(({ p, meta }) => ({
     title: niceTitle(p, meta).title, date: fmtDate(p.date), board: meta.name, href: href(meta, p.seq), cover: cover(p),
   }));
   const sunday = board("sunday").posts.find((p) => p.youtube[0])!;
@@ -44,10 +44,10 @@ export default function Home() {
   const notices = board("notice").posts.slice(0, 3);
   const g = s.greeting;
   // 이번 시즌: 이미지가 있는 최근 공지·행사 글 (VOUS Calendar 구조)
-  const season = latest(["notice", "photo"], 30)
+  const season = latest(["news", "photo"], 30)
     .filter(({ p }) => cover(p))
     .slice(0, 8)
-    .map(({ p, meta }) => ({ title: niceTitle(p, meta).title, date: fmtDate(p.date), board: meta.name, href: href(meta, p.seq), cover: cover(p)!, cta: meta.slug === "notice" ? "안내 보기" : "자세히" }));
+    .map(({ p, meta }) => ({ title: niceTitle(p, meta).title, date: fmtDate(p.date), board: meta.name, href: href(meta, p.seq), cover: cover(p)!, cta: meta.slug === "news" ? "소식 보기" : "사진 보기" }));
   // 당신을 위한 자리 (VOUS "VOUS is for you" 구조) — 모두 공식 자료 근거
   const places = [
     { en: "Small groups", t: "다락방", d: "교구와 다락방으로 모여 삶과 말씀을 나눕니다. 다락방 교안은 한성LIFE에서 볼 수 있습니다.", h: "/ministries/#adult", cta: "교구·다락방 소개", img: img("hero-table"), ext: false },
@@ -163,7 +163,7 @@ export default function Home() {
             <p className="eyebrow mb-6" data-reveal>This season</p>
             <h2 id="season-title" className="h-display text-[clamp(2.4rem,5vw,4.8rem)]" data-reveal>지금 한성교회는.</h2>
           </div>
-          <Link href="/life/notice/" className="pill pill-line" data-reveal>공지 전체 <ArrowUpRight /></Link>
+          <Link href="/life/news/" className="pill pill-line" data-reveal>소식 전체 <ArrowUpRight /></Link>
         </div>
         <div data-reveal><SeasonCarousel items={season} /></div>
       </section>

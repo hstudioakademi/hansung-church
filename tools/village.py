@@ -4,9 +4,10 @@
 한 번만 올리면 두 곳에 보이게 하려는 것이다. 올리는 자리는 H-빌리지 관리자 화면,
 홈페이지는 하루 네 번 여기를 읽어 공지사항·교회주보 칸에 넣는다.
 
-가져오는 것은 「소식」 메뉴뿐이다. 영상은 유튜브에서 이미 들어오고,
+가져오는 것은 「소식」과 「다락방」 두 메뉴다. 소식은 홈페이지 「소식」 칸으로,
+다락방 교안은 홈페이지 「다락방」 칸으로 간다. 영상은 유튜브에서 이미 들어오고,
 주보는 홈페이지 「교회주보」 칸에 따로 올라온다.
-다락방·서재·H아카데미·갤러리는 홈페이지에 같은 칸이 없다.
+서재·H아카데미·갤러리는 홈페이지에 같은 칸이 없다.
 
 사진은 내려받지 않고 빌리지 주소를 그대로 쓴다(저장소가 무거워지지 않는다).
 제목이 같은 글이 이미 있으면 건너뛴다. 손으로 올린 글을 덮지 않는다.
@@ -22,6 +23,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://hansung-h-village.netlify.app'
 API = SITE + '/api/library'
 SEQ0 = 900000                       # 빌리지에서 온 글의 번호는 90만부터
+
+WHERE = {                           # 빌리지 메뉴 → 홈페이지 칸
+    'newsletter': 'community01',    # 소식
+    'darak': 'darak01',             # 다락방 교안
+}
 
 EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u2190-\u21FF\u2B00-\u2BFF]+')
 
@@ -63,15 +69,15 @@ def run():
     req = urllib.request.Request(API, headers={'User-Agent': 'hansung-church-site'})
     raw = json.loads(urllib.request.urlopen(req, timeout=30).read().decode('utf-8'))
     items = raw if isinstance(raw, list) else (raw.get('items') or raw.get('library') or [])
-    news = [x for x in items if x.get('category') == 'newsletter']
+    mine = [x for x in items if x.get('category') in WHERE]
 
-    boards = {'community01': load('community01')}
+    boards = {code: load(code) for code in set(WHERE.values())}
 
     added = {}
-    for x in reversed(news):                      # 오래된 것부터 넣는다
+    for x in reversed(mine):                      # 오래된 것부터 넣는다
         if skip(x.get('title')):
             continue
-        code = 'community01'
+        code = WHERE[x['category']]
         f, d = boards[code]
         posts = d['posts']
         if any(p.get('village') == x['id'] for p in posts):

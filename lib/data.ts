@@ -50,11 +50,9 @@ export const part = (t: string) => { const m = t.match(/(\d+)\s*부/); return m 
 export const byDate = (a: { date: string; title: string; seq: number }, b: { date: string; title: string; seq: number }) =>
   b.date.localeCompare(a.date) || part(a.title) - part(b.title) || b.seq - a.seq;
 /** 금요성령집회와 특별새벽기도회는 담임목사 말씀이어도 특별집회에서 본다. */
-const weekday = (p: Post) => /금요성령집회|금요예배|특별새벽|특새|새벽예배|새벽기도|신년금식|말씀축제|행축콘퍼런스|아카데미/.test(p.title);
-/** 담임목사가 아닌 다른 설교자 이름이 붙어 있는지. 붙어 있으면 강사 설교다. */
-const guest = (p: Post) => !senior(p) && /목사|전도사|강사|교수|총장|선교사/.test(`${p.preacher} ${p.title}`);
-/** 주일설교 칸에 둘 말씀. 강사 설교와 금요·특새는 특별집회에서 본다. */
-const sundayOnly = (p: Post) => !guest(p) && !weekday(p);
+const weekday = (p: Post) => /금요성령집회|금요예배|특별새벽|특새|신년금식|말씀축제|행축콘퍼런스|아카데미/.test(p.title);
+/** 주일설교 칸에 둘 말씀. */
+const sundayOnly = (p: Post) => senior(p) && !weekday(p);
 /** 그 글이 어느 칸에 묶여 보이는지. 주소는 글이 원래 있던 칸 그대로다. */
 export function shownIn(m: BoardMeta, p: Post): BoardMeta {
   if (m.slug === "friday" || m.slug === "dawn") return meta("special");

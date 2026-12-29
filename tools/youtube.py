@@ -140,25 +140,42 @@ PLAYLISTS = {
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_video_state.json')
 
 def states():
-    """한 번 확인한 영상의 공개 여부. {videoId: True(일부공개)/False(공개)/None}"""
+    """한 번 확인한 영상. {videoId: True(홈페이지에 두지 않는다)/False(둔다)/None}"""
     try: return json.load(io.open(STATE, encoding='utf-8'))
     except Exception: return {}
 
 def save_states(memo):
     json.dump(memo, io.open(STATE, 'w', encoding='utf-8'), ensure_ascii=False)
 
-def is_unlisted(vid, memo):
-    """일부공개면 True. 「일부공개」는 주소를 아는 사람만 보는 것이라 홈페이지에 두지 않는다."""
-    if vid in memo: return memo[vid]
+def live_title(t):
+    """라이브 실황인지. 예배 전체를 중계한 것은 제목이 예배 이름에서 끝난다
+    — 「26.12.27 [행복한 한성교회] 주일예배」. 설교 편집본은 뒤에 제목과 성경 본문이 붙는다
+    — 「26.11.17 [행복한 한성교회] 화요전도예배_ 사명을 위한 부르심 (출애굽기 4:1-4)_권순일 목사」.
+    영상실장이 라이브를 끝내고 비공개로 돌리지만, 그 사이에 가져가지 않게 제목으로도 막는다."""
+    t = t or ''
+    return ('[행복한 한성교회]' in t and '(' not in t
+            and not re.search(r'목사|전도사|간사|선교사|교수', t))
+
+def hidden(vid, memo, again=False):
+    """홈페이지에 두지 않을 영상이면 True.
+    둘을 뺀다 — 일부공개(주소를 아는 사람만 본다), 볼 수 없는 것(비공개·삭제).
+    again을 주면 전에 본 것도 다시 확인한다. 공개로 올렸다가 뒤에 비공개로 돌리는 일이 있다."""
+    if vid in memo and not again: return memo[vid]
     try:
         req = urllib.request.Request('https://www.youtube.com/watch?v=' + vid,
                                      headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ko-KR'})
         h = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace')
     except Exception:
-        return None
-    m = re.search(r'"isUnlisted":(true|false)', h)
-    memo[vid] = (m.group(1) == 'true') if m else None
+        return memo.get(vid)
+    st = re.search(r'"status":"([A-Z_]+)"', h)
+    if st and st.group(1) != 'OK':              # 비공개·삭제·로그인 필요
+        memo[vid] = True
+    else:
+        m = re.search(r'"isUnlisted":(true|false)', h)
+        memo[vid] = (m.group(1) == 'true') if m else None
     return memo[vid]
+
+is_unlisted = hidden                            # 예전 이름
 
 def order(p):
     """글 차례. 날짜가 새것부터, 같은 날은 1부·2부·3부 차례로, 그 다음 글 번호가 큰 것부터."""
@@ -175,6 +192,8 @@ def run(dry=False):
     print(f'유튜브에서 {len(vids)}개를 읽었다.\n')
     added, skipped, changed = [], [], {}
     for vid, title, pub, desc in reversed(vids):            # 오래된 것부터
+        if live_title(title):
+            skipped.append((title, '라이브 실황')); continue
         code, why = where(title)
         if not code:
             skipped.append((title, why)); continue
@@ -223,11 +242,11 @@ def run_playlists(dry=False, only=None):
         memo = states()
         seq = max([NEW_SEQ_FROM] + [int(p['seq']) for p in d['posts'] if str(p['seq']).isdigit()])
         new = 0
-        hidden = 0
+        skipped = 0
         for v in reversed(vids):                      # 재생목록은 최신이 위, 오래된 것부터 넣는다
             if v['id'] in have: continue
-            if is_unlisted(v['id'], memo):            # 일부공개는 홈페이지에 두지 않는다
-                hidden += 1; continue
+            if live_title(v['title']) or hidden(v['id'], memo):
+                skipped += 1; continue             # 라이브 실황·일부공개·비공개는 홈페이지에 두지 않는다
             seq += 1; new += 1
             t = v['title']
             d['posts'].append({
@@ -238,7 +257,7 @@ def run_playlists(dry=False, only=None):
             })
         save_states(memo)
         nodate = sum(1 for p in d['posts'] if not p.get('date'))
-        print(f'[{name}] 재생목록 {len(vids)}개 · 게시판에 없던 것 {new}개 · 일부공개라 뺀 것 {hidden}개 · 날짜 없는 글 {nodate}개')
+        print(f'[{name}] 재생목록 {len(vids)}개 · 게시판에 없던 것 {new}개 · 홈페이지에 두지 않을 것 {skipped}개 · 날짜 없는 글 {nodate}개')
         total += new
         if new and not dry:
             d['posts'].sort(key=order, reverse=True)

@@ -89,7 +89,7 @@ export default function BoardList({ items, kind, filters = false }: { items: Ite
                   {i.cover
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={i.cover} alt="" loading="lazy" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${kind === "video" && i.cover.includes("ytimg") ? "" : ""}`} />
-                    : <div className="grid h-full place-items-center text-sm text-slate">이미지 없음</div>}
+                    : <div className="grid h-full place-items-center px-5 text-center"><span className="line-clamp-4 text-[15px] font-bold leading-snug text-slate">{i.title}</span></div>}
                   {i.video && <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-full bg-white/95 text-ink transition-colors group-hover:bg-yellow"><Play size={18} /></span>}
                 </div>
                 <p className="mt-4 text-[13px] text-slate tabular-nums" style={{ fontFamily: "var(--font-display)" }}>{[i.date, i.bible].filter(Boolean).join(" · ")}</p>

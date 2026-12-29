@@ -17,12 +17,10 @@ export const BOARDS: BoardMeta[] = [
   { slug: "praise-sunday", code: "worship02_1", name: "주일찬양", section: "tv", kind: "video", blurb: "주일예배 실황 찬양" },
   { slug: "praise-friday", code: "worship02_2", name: "금요찬양", section: "tv", kind: "video", blurb: "금요성령집회 찬양" },
   { slug: "choir", code: "worship02_3", name: "찬양대", section: "tv", kind: "video", blurb: "주일예배 찬양대 찬양" },
-  { slug: "notice", code: "community01", name: "공지사항", section: "life", kind: "text", blurb: "교회의 새 소식과 안내" },
-  { slug: "photo", code: "community02", name: "사진게시판", section: "life", kind: "photo", blurb: "행사와 일상의 순간들" },
+  { slug: "notice", code: "community01", name: "소식", section: "life", kind: "text", blurb: "교회의 새 소식과 안내, 행사와 일상의 순간들" },
   { slug: "bulletin", code: "intro04", name: "교회주보", section: "life", kind: "photo", blurb: "매주 발행하는 한성교회 주보" },
   { slug: "hakki", code: "community16", name: "하키TOPIC", section: "life", kind: "photo", blurb: "차세대 연합 주보" },
   { slug: "family", code: "community17", name: "가정예배", section: "life", kind: "photo", blurb: "말씀 한 상, 가정예배 순서지" },
-  { slug: "dawn-sketch", code: "special04", name: "특새스케치", section: "life", kind: "photo", blurb: "특별새벽기도회 현장" },
   { slug: "dawn-grace", code: "special01", name: "특새은혜나눔", section: "life", kind: "text", blurb: "특별새벽기도회 은혜 나눔" },
   { slug: "gallery", code: "gallery01", name: "갤러리H", section: "life", kind: "photo", blurb: "교회 안 작은 미술관" },
 ];

@@ -5,6 +5,7 @@
 #   3) 한성이야기·행사 재생목록
 #   4) 제목에 날짜가 없는 글은 유튜브에 올린 날
 #   5) 일부공개로 바뀐 영상은 게시판에서 뺀다
+#   6) H-빌리지에 올린 소식을 공지사항으로 가져온다
 name: 유튜브에서 새 영상 가져오기
 on:
   schedule:
@@ -37,6 +38,7 @@ jobs:
           python tools/story_board.py         || echo '한성이야기·행사 읽기를 건너뛴다'
           python tools/fill_dates.py          || echo '날짜 채우기를 건너뛴다'
           python tools/hide_unlisted.py       || echo '일부공개 가리기를 건너뛴다'
+          python tools/village.py             || echo 'H-빌리지 읽기를 건너뛴다'
           if [ -n "$(git status --porcelain data)" ]; then
             echo "changed=yes" >> "$GITHUB_OUTPUT"
           else

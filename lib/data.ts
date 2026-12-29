@@ -16,13 +16,13 @@ const cache = new Map<string, Board>();
 
 function clean(p: Post): Post {
   let body = p.body
-    .replace(/<img[^>]+src="https?:[^"]*"[^>]*>/g, "") // 원본에서도 깨진(404) 이미지
+    .replace(/<img(?![^>]*hansung-h-village)[^>]+src="https?:[^"]*"[^>]*>/g, "") // 원본에서도 깨진(404) 이미지. 빌리지 사진은 남긴다
     .replace(/\son\w+="[^"]*"/g, "")
     .replace(/href="javascript:[^"]*"/g, 'href="#"')
     .replace(/src="(media\/[^"]+)"/g, (_, m) => `src="${asset(m)}" loading="lazy"`)
     .replace(/<a href="(?!https?:|#|mailto:)[^"]*"/g, '<a href="#"');
   if (!/<img/.test(body) && body.replace(/<[^>]+>|&nbsp;|\s/g, "") === "") body = "";
-  return { ...p, body, images: p.images.filter((i) => i.startsWith("media/")) };
+  return { ...p, body, images: p.images.filter((i) => i.startsWith("media/") || i.includes("hansung-h-village")) };
 }
 
 export function board(slug: string): BoardMeta & { posts: Post[] } {

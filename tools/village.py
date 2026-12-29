@@ -73,6 +73,16 @@ def run():
 
     boards = {code: load(code) for code in set(WHERE.values())}
 
+    # 손으로 올린 같은 글은 다른 칸(공지사항·사진첩)에 있어도 가져오지 않는다
+    seen = set()
+    for code in set(WHERE.values()) | {'community01', 'community02'}:
+        d = boards[code][1] if code in boards else load(code)[1]
+        for p in d['posts']:
+            if not p.get('village'):
+                k = key(p['title'])
+                if k:
+                    seen.add(k)
+
     added = {}
     for x in reversed(mine):                      # 오래된 것부터 넣는다
         if skip(x.get('title')):
@@ -83,7 +93,7 @@ def run():
         if any(p.get('village') == x['id'] for p in posts):
             continue
         k = key(x.get('title'))
-        if k and any(key(p['title']) == k for p in posts):
+        if k and (k in seen or any(key(p['title']) == k for p in posts)):
             continue                              # 손으로 올린 같은 글이 있다
         pages = [SITE + p for p in (x.get('pages') or [])]
         if not pages and x.get('cover'):

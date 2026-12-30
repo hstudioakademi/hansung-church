@@ -41,7 +41,7 @@ PEOPLE = {
    {'name': '조웅비 목사', 'role': '청년부', 'email': 'dndql941022@gmail.com', 'photo': 'media/static/man/jwb.webp', 'sermons': None},
   ]},
   {'group': '전임 강도사', 'members': [
-   {'name': '정승환 강도사', 'role': '8교구', 'email': '', 'photo': 'media/static/man/jeongseunghwan.webp', 'sermons': None},
+   {'name': '정승환 강도사', 'role': '8교구', 'email': 'cshpark@hanmail.net', 'photo': 'media/static/man/jeongseunghwan.webp', 'sermons': None},
   ]},
   {'group': '전임 전도사', 'members': [
    {'name': '조영숙 전도사', 'role': '새가족부, 중보기도부', 'email': 'cho9685@hanmail.net', 'photo': 'media/static/man/joyoungsook.webp', 'sermons': None},
@@ -55,14 +55,14 @@ PEOPLE = {
   {'group': '교육 전도사', 'members': [
    {'name': '박바울 전도사', 'role': '청소년부', 'email': 'ppo0802@naver.com', 'photo': 'media/static/man/parkpaul.webp', 'sermons': None},
    {'name': '임정현 전도사', 'role': '청년부', 'email': 'dkssud2521@naver.com', 'photo': 'media/static/man/imjeonghyeon.webp', 'sermons': None},
-   {'name': '이지수 전도사', 'role': '찬양', 'email': '', 'photo': 'media/static/man/leejisu.webp', 'sermons': None},
+   {'name': '이지수 전도사', 'role': '찬양', 'email': 'diwktn0128@icloud.com', 'photo': 'media/static/man/leejisu.webp', 'sermons': None},
    {'name': '김영현 전도사', 'role': '취학부', 'email': 'dudgustml@naver.com', 'photo': 'media/static/man/kyh2_260720.webp', 'sermons': None},
    {'name': '송하늘 전도사', 'role': '유아부', 'email': '', 'photo': 'media/static/man/shn.webp', 'sermons': None},
   ]},
   {'group': '간사', 'members': [
-   {'name': '권진형 간사', 'role': '찬양', 'email': '', 'photo': 'media/static/man/kwonjinhyeong.webp', 'sermons': None},
+   {'name': '권진형 간사', 'role': '찬양', 'email': 'logos-1004@daum.net', 'photo': 'media/static/man/kwonjinhyeong.webp', 'sermons': None},
    {'name': '이슬 간사', 'role': '청년부', 'email': '', 'photo': 'media/static/man/leeseul.webp', 'sermons': None},
-   {'name': '박지영 간사', 'role': '찬양', 'email': '', 'photo': 'media/static/man/parkjiyoung.webp', 'sermons': None},
+   {'name': '박지영 간사', 'role': '찬양', 'email': 'soonsoopark@naver.com', 'photo': 'media/static/man/parkjiyoung.webp', 'sermons': None},
   ]},
  ],
  'stewards': [

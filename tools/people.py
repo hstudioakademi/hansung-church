@@ -24,7 +24,7 @@ PEOPLE = {
    {'name': '오훈열 목사', 'role': '양육훈련부', 'email': 'dhgnsduf@naver.com', 'photo': 'media/static/man/ohhunyeol.webp', 'sermons': {'board': 'worship01_3', 'code': '38'}},
    {'name': '전영호 목사', 'role': '7교구, 예배부', 'email': 'wjsdudgh21@nate.com', 'photo': 'media/static/man/jeonyeongho.webp', 'sermons': {'board': 'worship01_3', 'code': '48'}},
    {'name': '유희준 목사', 'role': '9교구', 'email': '930heejun@gmail.com', 'photo': 'media/static/man/yooheejun.webp', 'sermons': {'board': 'worship01_3', 'code': '50'}},
-   {'name': '최성일 목사', 'role': '전도선교부', 'email': 'seongil1986@gmail.com', 'photo': 'media/static/man/choeseongil.webp', 'sermons': {'board': 'worship01_3', 'code': '61'}},
+   {'name': '최성일 목사', 'role': '전도선교부', 'email': 'retrygo@naver.com', 'photo': 'media/static/man/choeseongil.webp', 'sermons': {'board': 'worship01_3', 'code': '61'}},
    {'name': '엄총명 목사', 'role': '4교구', 'email': 'eomchong@icloud.com', 'photo': 'media/static/man/eomchongmyeong.webp', 'sermons': {'board': 'worship01_5', 'code': '11'}},
    {'name': '최양지 목사', 'role': '1교구', 'email': 'choi443@naver.com', 'photo': 'media/static/man/choeyangji.webp', 'sermons': {'board': 'worship01_3', 'code': '55'}},
    {'name': '윤호영 목사', 'role': '3교구', 'email': 'skdi8291@naver.com', 'photo': 'media/static/man/yunhoyeong.webp', 'sermons': {'board': 'worship01_3', 'code': '56'}},

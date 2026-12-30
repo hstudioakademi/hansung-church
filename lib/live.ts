@@ -68,3 +68,20 @@ export function toHtml(text: string): string {
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return text.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, "<br />")}</p>`).join("\n");
 }
+
+/** 은혜나눔 — 성도 누구나 글 남기기. 암호 없이, 글만. */
+export async function shareAdd(title: string, writer: string, body: string): Promise<number> {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/hs_share`, {
+    method: "POST", headers: head,
+    body: JSON.stringify({ p_title: title, p_writer: writer, p_body: body }),
+  });
+  const text = await r.text();
+  if (!r.ok) {
+    if (/link/.test(text)) throw new Error("인터넷 주소나 전화번호는 넣을 수 없습니다.");
+    if (/dup/.test(text)) throw new Error("방금 올린 글과 같습니다. 목록에서 확인해 주세요.");
+    if (/title/.test(text)) throw new Error("제목은 2자에서 60자 사이로 적어 주세요.");
+    if (/body/.test(text)) throw new Error("내용을 열 자 이상 적어 주세요.");
+    throw new Error("올리지 못했습니다. 잠시 뒤 다시 해 보세요.");
+  }
+  return JSON.parse(text) as number;
+}

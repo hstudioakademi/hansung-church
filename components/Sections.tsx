@@ -131,7 +131,15 @@ export function BoardPage({ section, slug }: { section: Section; slug: string })
           ))}
         </div>
       </PageHero>
-      <Wrap className="pb-32"><LiveList code={m.code} name={m.name} items={items} kind={m.kind} filters={m.section === "tv"} /></Wrap>
+      <Wrap className="pb-32">
+        {m.slug === "dawn-grace" && (
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border border-ink bg-white p-6 sm:p-7">
+            <p className="text-lg font-bold tracking-[-0.03em]">받은 은혜를 성도님들과 나눠 주세요.</p>
+            <Link href="/share/" className="pill pill-ink">은혜 나누기</Link>
+          </div>
+        )}
+        <LiveList code={m.code} name={m.name} items={items} kind={m.kind} filters={m.section === "tv"} />
+      </Wrap>
     </>
   );
 }

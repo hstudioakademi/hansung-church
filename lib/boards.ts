@@ -22,7 +22,7 @@ export const BOARDS: BoardMeta[] = [
   { slug: "photo", code: "community02", name: "사진첩", section: "life", kind: "photo", blurb: "예배와 행사 현장을 담은 사진" },
   { slug: "bulletin", code: "intro04", name: "교회주보", section: "life", kind: "photo", blurb: "매주 발행하는 한성교회 주보" },
   { slug: "darak", code: "darak01", name: "다락방 교안", section: "life", kind: "photo", blurb: "이번 주 다락방에서 나눌 본문과 질문" },
-  { slug: "dawn-grace", code: "special01", name: "특새은혜나눔", section: "life", kind: "text", blurb: "특별새벽기도회 은혜 나눔" },
+  { slug: "dawn-grace", code: "special01", name: "은혜나눔", section: "life", kind: "text", blurb: "성도님들이 나누는 은혜와 감사" },
   { slug: "gallery", code: "gallery01", name: "갤러리H", section: "life", kind: "photo", blurb: "교회 안 작은 미술관" },
 ];
 

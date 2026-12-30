@@ -13,7 +13,7 @@ PEOPLE = {
   ]},
   {'group': '국장', 'members': [
    {'name': '이대범 목사', 'role': '사무국장', 'email': '', 'photo': 'media/static/man/ldb.webp', 'sermons': None},
-   {'name': '유지혜 전도사', 'role': '행축기획국장, 행축연구소', 'email': '', 'photo': 'media/static/man/yoojihye.webp', 'sermons': None},
+   {'name': '유지혜 전도사', 'role': '행축기획국장, 행축연구소', 'email': 'withjh0426@gmail.com', 'photo': 'media/static/man/yoojihye.webp', 'sermons': None},
    {'name': '민상덕 목사', 'role': '목양국장', 'email': 'msd813@hanmail.net', 'photo': 'media/static/man/minsangdeok.webp', 'sermons': {'board': 'worship01_3', 'code': '43'}},
    {'name': '나요셉 목사', 'role': '청년국장', 'email': 'rayo072@naver.com', 'photo': 'media/static/man/nayoseph.webp', 'sermons': {'board': 'worship01_3', 'code': '12'}},
    {'name': '서의영 목사', 'role': '차세대국장, 고등부', 'email': 'euiyoung31@gmail.com', 'photo': 'media/static/man/seoeuiyoung.webp', 'sermons': {'board': 'worship01_3', 'code': '46'}},
@@ -37,7 +37,7 @@ PEOPLE = {
    {'name': '조경남 목사', 'role': '청년부', 'email': 'joystyle91@gmail.com', 'photo': 'media/static/man/jkn.webp', 'sermons': None},
    {'name': '이지운 목사', 'role': '청년부', 'email': 'wldns3752@gmail.com', 'photo': 'media/static/man/ljw.webp', 'sermons': None},
    {'name': '김예훈 목사', 'role': '청년부', 'email': 'yehoon911@gmail.com', 'photo': 'media/static/man/kimyehoon.webp', 'sermons': None},
-   {'name': '장성경 목사', 'role': '중등부', 'email': 'dndql941022@gmail.com', 'photo': 'media/static/man/jangseonggyeong.webp', 'sermons': None},
+   {'name': '장성경 목사', 'role': '취학부', 'email': 'doreaminis@gmail.com', 'photo': 'media/static/man/jangseonggyeong.webp', 'sermons': None},
    {'name': '조웅비 목사', 'role': '청년부', 'email': 'dndql941022@gmail.com', 'photo': 'media/static/man/jwb.webp', 'sermons': None},
   ]},
   {'group': '전임 강도사', 'members': [

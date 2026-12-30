@@ -41,6 +41,12 @@ export default function Home() {
   });
   const photo = board("photo").posts.find((p) => cover(p))!;
   const bulletin = board("bulletin").posts[0];
+  const bulletinMeta = BOARDS.find((b) => b.slug === "bulletin")!;
+  const bulletinCard = {
+    title: bulletin.title.replace(/^\[[^\]]*\]\s*/, "").trim() || bulletin.title,
+    sub: bulletin.title.match(/^\[([^\]]*)\]/)?.[1] ?? "",
+    href: href(bulletinMeta, bulletin.seq),
+  };
   const notices = board("notice").posts.slice(0, 3);
   const g = s.greeting;
   // 이번 시즌: 이미지가 있는 최근 공지·행사 글 (VOUS Calendar 구조)
@@ -80,7 +86,7 @@ export default function Home() {
 
   return (
     <>
-      <Hero slides={["hero-christmas", "hero-word", "hero-flags", "hero-heart", "hero-sea"].map(img)} news={news} sns={s.contact.sns} />
+      <Hero slides={["hero-christmas", "hero-word", "hero-flags", "hero-heart", "hero-sea"].map(img)} news={news} sns={s.contact.sns} bulletin={bulletinCard} />
       <ConnectToast />
 
       {/* Welcome Home — SOUL의 대형 환영 문구 + 인라인 사진 */}

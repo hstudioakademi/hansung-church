@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "../Icons";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Bulletin } from "../Icons";
 
 export type News = { title: string; date: string; board: string; href: string; cover: string | null };
+export type BulletinCard = { title: string; sub: string; href: string };
 
 // SOUL Church 히어로 구조: 풀블리드 사진 + 하단에 떠 있는 "소식" 카드(화살표·점·CTA)
 const SnsIcon = ({ k }: { k: string }) =>
@@ -11,7 +12,7 @@ const SnsIcon = ({ k }: { k: string }) =>
   : k === "instagram" ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
   : <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.7c0-.8.5-1 .9-1H17V2.1L14 2c-3.3 0-4 2.4-4 4v2.5H7.7V12H10v10h4V12h2.7l.4-3.5Z" /></svg>;
 
-export default function Hero({ slides, news, sns }: { slides: string[]; news: News[]; sns: Record<string, string> }) {
+export default function Hero({ slides, news, sns, bulletin }: { slides: string[]; news: News[]; sns: Record<string, string>; bulletin?: BulletinCard }) {
   const [s, setS] = useState(0);
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -54,8 +55,18 @@ export default function Hero({ slides, news, sns }: { slides: string[]; news: Ne
           </h1>
         </div>
 
-        {cur && (
+        {(cur || bulletin) && (
           <div className="absolute inset-x-3 bottom-[68px] sm:inset-x-6 sm:bottom-6 lg:left-auto lg:right-8 lg:bottom-8 lg:w-[620px] animate-[fadeUp_1s_.7s_both]">
+            {bulletin && (
+              <Link href={bulletin.href} className="group mb-2 flex items-center gap-3 border border-ink bg-canvas px-3 py-2.5 hover:bg-ink hover:text-canvas sm:gap-4 sm:px-4">
+                <span className="eyebrow !text-[11px] shrink-0">한성주보</span>
+                <span className="min-w-0 flex-1 truncate text-[15px] font-bold tracking-[-0.03em] sm:text-[16px]">{bulletin.title}</span>
+                <span className="hidden shrink-0 text-[12px] text-slate group-hover:text-canvas/70 sm:inline" style={{ fontFamily: "var(--font-display)" }}>{bulletin.sub}</span>
+                <Bulletin className="shrink-0 sm:hidden" size={15} />
+                <ArrowUpRight size={15} className="hidden shrink-0 sm:block" />
+              </Link>
+            )}
+            {cur && (
             <div className="flex items-stretch gap-4 rounded-none border border-ink bg-canvas p-3 sm:p-4">
               {cur.cover && (
                 <Link href={cur.href} className="hidden w-36 shrink-0 overflow-hidden rounded-none sm:block" tabIndex={-1} aria-hidden="true">
@@ -84,6 +95,7 @@ export default function Hero({ slides, news, sns }: { slides: string[]; news: Ne
                 </div>
               </div>
             </div>
+            )}
           </div>
         )}
       </div>

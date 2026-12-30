@@ -24,7 +24,7 @@ export const MINISTRIES: Ministry[] = [
     ],
     links: [["교회 소식", "/life/news/"], ["교회학교 예배 시간", "/worship/#w1"]] },
   { id: "young", name: "청년", en: "Young Adults", tagline: "토요일 저녁과 주일 오후, 청년들이 함께 예배하고 말씀 안에서 자랍니다.",
-    worship: (n) => /뉴웨이브|젊은이/.test(n), roles: ["청년"],
+    worship: (n) => /뉴웨이브|젊은이|^4부 예배/.test(n), roles: ["청년"],
     links: [["청년예배 설교", "/tv/youth/"]] },
   { id: "adult", name: "교구·다락방", en: "Small Groups", tagline: "교구와 다락방으로 모여 삶과 말씀을 나누고, 새가족을 맞아 함께 세웁니다.",
     worship: (n) => /^[1-6]부 예배|HUG|수요저녁/.test(n), roles: ["교구", "목양", "양육", "새가족", "중보"],

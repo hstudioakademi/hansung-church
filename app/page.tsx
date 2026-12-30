@@ -30,7 +30,7 @@ function Marquee({ words, ghost = false, reverse = false, speed = "40s", dot = "
 
 export default function Home() {
   const s = site();
-  const news = latest(["news", "notice", "bulletin"], 5).map(({ p, meta }) => ({
+  const news = latest(["news", "notice"], 5).map(({ p, meta }) => ({
     title: niceTitle(p, meta).title, date: fmtDate(p.date), board: meta.name, href: href(meta, p.seq), cover: cover(p),
   }));
   const sunday = board("sunday").posts.find((p) => p.youtube[0])!;

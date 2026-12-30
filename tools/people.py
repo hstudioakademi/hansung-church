@@ -16,7 +16,7 @@ PEOPLE = {
    {'name': '유지혜 전도사', 'role': '행축기획국장, 행축연구소', 'email': 'withjh0426@gmail.com', 'photo': 'media/static/man/yoojihye.webp', 'sermons': None},
    {'name': '민상덕 목사', 'role': '목양국장', 'email': 'msd813@hanmail.net', 'photo': 'media/static/man/minsangdeok.webp', 'sermons': {'board': 'worship01_3', 'code': '43'}},
    {'name': '나요셉 목사', 'role': '청년국장', 'email': 'rayo072@naver.com', 'photo': 'media/static/man/nayoseph.webp', 'sermons': {'board': 'worship01_3', 'code': '12'}},
-   {'name': '서의영 목사', 'role': '차세대국장, 고등부', 'email': 'euiyoung31@gmail.com', 'photo': 'media/static/man/seoeuiyoung.webp', 'sermons': {'board': 'worship01_3', 'code': '46'}},
+   {'name': '서의영 목사', 'role': '차세대국장, 고등부, 소망대학', 'email': 'euiyoung31@gmail.com', 'photo': 'media/static/man/seoeuiyoung.webp', 'sermons': {'board': 'worship01_3', 'code': '46'}},
   ]},
   {'group': '부목사', 'members': [
    {'name': '노신일 목사', 'role': '홀리킥사랑부', 'email': 'zzang6863@naver.com', 'photo': 'media/static/man/nosinil.webp', 'sermons': {'board': 'worship01_3', 'code': '10'}},

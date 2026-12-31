@@ -42,6 +42,8 @@ export default function Home() {
   const photo = board("photo").posts.find((p) => cover(p))!;
   const bulletin = board("bulletin").posts[0];
   const bulletinMeta = BOARDS.find((b) => b.slug === "bulletin")!;
+  // 2027 새해 인사 담벼락 — 1월 2일 0시(한국)가 지나면 저절로 내려간다
+  const wall = { label: "담벼락", title: "2027 새해 인사, 한 줄 남겨 주세요", short: "새해 인사 남겨 주세요", href: "https://hansung-newyear.pages.dev", until: "2027-01-02T00:00:00+09:00" };
   const bulletinCard = {
     title: bulletin.title.replace(/^\[[^\]]*\]\s*/, "").trim() || bulletin.title,
     sub: bulletin.title.match(/^\[([^\]]*)\]/)?.[1] ?? "",
@@ -86,7 +88,7 @@ export default function Home() {
 
   return (
     <>
-      <Hero slides={["hero-christmas", "hero-word", "hero-flags", "hero-heart", "hero-sea"].map(img)} news={news} sns={s.contact.sns} bulletin={bulletinCard} />
+      <Hero slides={["hero-christmas", "hero-word", "hero-flags", "hero-heart", "hero-sea"].map(img)} news={news} sns={s.contact.sns} bulletin={bulletinCard} wall={wall} />
       <ConnectToast />
 
       {/* Welcome Home — SOUL의 대형 환영 문구 + 인라인 사진 */}

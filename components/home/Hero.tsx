@@ -33,47 +33,8 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
   const cur = news[n];
   const go = (d: number) => setN((i) => (i + d + news.length) % news.length);
 
-  return (
-    <section className="px-3 pt-3 sm:px-6 sm:pt-5" aria-label="한성교회에 오신 것을 환영합니다">
-      <div className="relative mx-auto h-[calc(100svh-24px)] min-h-[640px] max-w-[1440px] overflow-hidden rounded-none bg-ink sm:h-[calc(100svh-40px)] ">
-        {items.map((src, i) => src === WALL ? (
-          <div key="wall" className={`absolute inset-x-0 bottom-0 top-[66px] overflow-hidden transition-opacity duration-[1600ms] sm:top-[78px] ${i === s ? "opacity-100" : "opacity-0"}`}>
-            <a href={wall!.href} target="_blank" rel="noopener" className="block h-full w-full" aria-label="2027 새해 인사 담벼락">
-              <iframe src={`${wall!.href}?tv=1`} title="2027 새해 인사 담벼락" loading="lazy" scrolling="no"
-                className="pointer-events-none h-full w-full border-0" />
-            </a>
-          </div>
-        ) : (
-          <div key={src} className={`absolute inset-0 transition-opacity duration-[1600ms] ${i === s ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" className={`h-full w-full object-cover grayscale contrast-[1.08] ${i === s ? "kenburns" : ""}`} fetchPriority={i === 0 ? "high" : "low"} />
-          </div>
-        ))}
-        <div className={`absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,28,30,.85),rgba(28,28,30,.25)_55%,rgba(28,28,30,.1))] transition-opacity duration-700 ${onWall ? "opacity-0" : "opacity-100"}`} />
-
-        {/* VOUS Church식 세로 레일: 왼쪽 FOLLOW + SNS, 오른쪽 아래로 */}
-        <div className="absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-5 text-canvas lg:flex">
-          {(["youtube", "instagram", "facebook"] as const).map((k) => (
-            <a key={k} href={sns[k]} target="_blank" rel="noopener" aria-label={`한성교회 ${k}`} className="transition-colors hover:text-orange-light"><SnsIcon k={k} /></a>
-          ))}
-          <span className="h-16 w-px bg-canvas/50" aria-hidden="true" />
-          <span className="text-[11px] font-bold tracking-[0.3em] [writing-mode:vertical-rl]" style={{ fontFamily: "var(--font-display)" }}>FOLLOW</span>
-        </div>
-        <a href="#welcome" className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 text-canvas transition-colors hover:text-orange-light lg:flex" aria-label="아래로 둘러보기">
-          <span className="text-[11px] font-bold tracking-[0.3em] [writing-mode:vertical-rl]" style={{ fontFamily: "var(--font-display)" }}>DISCOVER</span>
-          <span className="h-16 w-px bg-current opacity-60" aria-hidden="true" />
-          <span className="animate-bounce text-lg" aria-hidden="true">↓</span>
-        </a>
-
-        <div className={`relative flex h-full flex-col justify-end px-5 pb-[320px] pt-28 transition-opacity duration-700 sm:px-12 sm:pb-[340px] lg:px-20 lg:pb-[340px] ${onWall ? "pointer-events-none opacity-0" : "opacity-100"}`}>
-          <p className="eyebrow mb-6 text-canvas/80 animate-[fadeUp_1s_.2s_both]">Hansung Church · Seoul</p>
-          <h1 className="h-display max-w-6xl text-[clamp(2.7rem,7.2vw,7.4rem)] text-canvas animate-[fadeUp_1.1s_.35s_both]">
-            행복한 사람이<br />행복한 세상을 <span className="text-orange-light">만듭니다.</span>
-          </h1>
-        </div>
-
-        {(cur || bulletin) && (
-          <div className="absolute inset-x-3 bottom-[68px] sm:inset-x-6 sm:bottom-6 lg:left-auto lg:right-8 lg:bottom-8 lg:w-[620px] animate-[fadeUp_1s_.7s_both]">
+  const cards = (cur || bulletin) ? (
+    <>
             {bulletin && (
               <Link href={bulletin.href} className="group mb-2 flex items-center gap-3 border border-ink bg-canvas px-3 py-2.5 hover:bg-ink hover:text-canvas sm:gap-4 sm:px-4">
                 <span className="eyebrow !text-[11px] shrink-0">한성주보</span>
@@ -113,9 +74,57 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
               </div>
             </div>
             )}
+    </>
+  ) : null;
+
+  return (
+    <section className="px-3 pt-3 sm:px-6 sm:pt-5" aria-label="한성교회에 오신 것을 환영합니다">
+      <div className="relative mx-auto h-[calc(100svh-24px)] min-h-[640px] max-w-[1440px] overflow-hidden rounded-none bg-ink sm:h-[calc(100svh-40px)] ">
+        {items.map((src, i) => src === WALL ? (
+          <div key="wall" className={`absolute inset-x-0 bottom-0 top-[66px] overflow-hidden transition-opacity duration-[1600ms] sm:top-[78px] ${i === s ? "opacity-100" : "opacity-0"}`}>
+            <a href={wall!.href} target="_blank" rel="noopener" className="block h-full w-full" aria-label="2027 새해 인사 담벼락">
+              <iframe src={`${wall!.href}?tv=1`} title="2027 새해 인사 담벼락" loading="lazy" scrolling="no"
+                className="pointer-events-none h-full w-full border-0" />
+            </a>
+          </div>
+        ) : (
+          <div key={src} className={`absolute inset-0 transition-opacity duration-[1600ms] ${i === s ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt="" className={`h-full w-full object-cover grayscale contrast-[1.08] ${i === s ? "kenburns" : ""}`} fetchPriority={i === 0 ? "high" : "low"} />
+          </div>
+        ))}
+        <div className={`absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,28,30,.85),rgba(28,28,30,.25)_55%,rgba(28,28,30,.1))] transition-opacity duration-700 ${onWall ? "opacity-0" : "opacity-100"}`} />
+
+        {/* VOUS Church식 세로 레일: 왼쪽 FOLLOW + SNS, 오른쪽 아래로 */}
+        <div className="absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-5 text-canvas lg:flex">
+          {(["youtube", "instagram", "facebook"] as const).map((k) => (
+            <a key={k} href={sns[k]} target="_blank" rel="noopener" aria-label={`한성교회 ${k}`} className="transition-colors hover:text-orange-light"><SnsIcon k={k} /></a>
+          ))}
+          <span className="h-16 w-px bg-canvas/50" aria-hidden="true" />
+          <span className="text-[11px] font-bold tracking-[0.3em] [writing-mode:vertical-rl]" style={{ fontFamily: "var(--font-display)" }}>FOLLOW</span>
+        </div>
+        <a href="#welcome" className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 text-canvas transition-colors hover:text-orange-light lg:flex" aria-label="아래로 둘러보기">
+          <span className="text-[11px] font-bold tracking-[0.3em] [writing-mode:vertical-rl]" style={{ fontFamily: "var(--font-display)" }}>DISCOVER</span>
+          <span className="h-16 w-px bg-current opacity-60" aria-hidden="true" />
+          <span className="animate-bounce text-lg" aria-hidden="true">↓</span>
+        </a>
+
+        <div className={`relative flex h-full flex-col justify-end px-5 pb-[320px] pt-28 transition-opacity duration-700 sm:px-12 sm:pb-[340px] lg:px-20 lg:pb-[340px] ${onWall ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+          <p className="eyebrow mb-6 text-canvas/80 animate-[fadeUp_1s_.2s_both]">Hansung Church · Seoul</p>
+          <h1 className="h-display max-w-6xl text-[clamp(2.7rem,7.2vw,7.4rem)] text-canvas animate-[fadeUp_1.1s_.35s_both]">
+            행복한 사람이<br />행복한 세상을 <span className="text-orange-light">만듭니다.</span>
+          </h1>
+        </div>
+
+        {!onWall && cards && (
+          <div className="absolute inset-x-3 bottom-[68px] sm:inset-x-6 sm:bottom-6 lg:left-auto lg:right-8 lg:bottom-8 lg:w-[620px] animate-[fadeUp_1s_.7s_both]">
+            {cards}
           </div>
         )}
       </div>
+      {onWall && cards && (
+        <div className="mx-auto mt-3 max-w-[1440px] sm:mt-5">{cards}</div>
+      )}
     </section>
   );
 }

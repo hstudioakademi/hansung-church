@@ -5,7 +5,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Bulletin } from "../Icons";
 
 export type News = { title: string; date: string; board: string; href: string; cover: string | null };
 export type BulletinCard = { title: string; sub: string; href: string };
-export type WallCard = { label: string; title: string; short: string; href: string; until: string };
+export type WallSlide = { href: string; until: string };
 
 // SOUL Church 히어로 구조: 풀블리드 사진 + 하단에 떠 있는 "소식" 카드(화살표·점·CTA)
 const SnsIcon = ({ k }: { k: string }) =>
@@ -13,29 +13,42 @@ const SnsIcon = ({ k }: { k: string }) =>
   : k === "instagram" ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
   : <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.7c0-.8.5-1 .9-1H17V2.1L14 2c-3.3 0-4 2.4-4 4v2.5H7.7V12H10v10h4V12h2.7l.4-3.5Z" /></svg>;
 
-export default function Hero({ slides, news, sns, bulletin, wall }: { slides: string[]; news: News[]; sns: Record<string, string>; bulletin?: BulletinCard; wall?: WallCard }) {
+const WALL = "__wall__";
+
+export default function Hero({ slides, news, sns, bulletin, wall }: { slides: string[]; news: News[]; sns: Record<string, string>; bulletin?: BulletinCard; wall?: WallSlide }) {
   const [s, setS] = useState(0);
   const [n, setN] = useState(0);
   const [showWall, setShowWall] = useState(false);
   useEffect(() => { if (wall) setShowWall(Date.now() < Date.parse(wall.until)); }, [wall]);
+  // 새해 인사 담벼락은 사진 사이에 두 번째로 끼어 돌고, 그동안은 더 오래 머문다
+  const items = showWall && wall ? [slides[0], WALL, ...slides.slice(1)] : slides;
+  const onWall = items[s] === WALL;
+  useEffect(() => { setS(0); }, [showWall]);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setS((i) => (i + 1) % slides.length), 6500);
-    return () => clearInterval(t);
-  }, [slides.length]);
+    const t = setTimeout(() => setS((i) => (i + 1) % items.length), onWall ? 22000 : 6500);
+    return () => clearTimeout(t);
+  }, [s, items.length, onWall]);
   const cur = news[n];
   const go = (d: number) => setN((i) => (i + d + news.length) % news.length);
 
   return (
     <section className="px-3 pt-3 sm:px-6 sm:pt-5" aria-label="한성교회에 오신 것을 환영합니다">
       <div className="relative mx-auto h-[calc(100svh-24px)] min-h-[640px] max-w-[1440px] overflow-hidden rounded-none bg-ink sm:h-[calc(100svh-40px)] ">
-        {slides.map((src, i) => (
+        {items.map((src, i) => src === WALL ? (
+          <div key="wall" className={`absolute inset-0 transition-opacity duration-[1600ms] ${i === s ? "opacity-100" : "opacity-0"}`}>
+            <a href={wall!.href} target="_blank" rel="noopener" className="block h-full w-full" aria-label="2027 새해 인사 담벼락">
+              <iframe src={`${wall!.href}?tv=1`} title="2027 새해 인사 담벼락" loading="lazy" scrolling="no"
+                className="pointer-events-none h-full w-full border-0" />
+            </a>
+          </div>
+        ) : (
           <div key={src} className={`absolute inset-0 transition-opacity duration-[1600ms] ${i === s ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt="" className={`h-full w-full object-cover grayscale contrast-[1.08] ${i === s ? "kenburns" : ""}`} fetchPriority={i === 0 ? "high" : "low"} />
           </div>
         ))}
-        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,28,30,.85),rgba(28,28,30,.25)_55%,rgba(28,28,30,.1))]" />
+        <div className={`absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,28,30,.85),rgba(28,28,30,.25)_55%,rgba(28,28,30,.1))] transition-opacity duration-700 ${onWall ? "opacity-0" : "opacity-100"}`} />
 
         {/* VOUS Church식 세로 레일: 왼쪽 FOLLOW + SNS, 오른쪽 아래로 */}
         <div className="absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-5 text-canvas lg:flex">
@@ -51,22 +64,15 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
           <span className="animate-bounce text-lg" aria-hidden="true">↓</span>
         </a>
 
-        <div className="relative flex h-full flex-col justify-end px-5 pb-[320px] pt-28 sm:px-12 sm:pb-[340px] lg:px-20 lg:pb-[340px]">
+        <div className={`relative flex h-full flex-col justify-end px-5 pb-[320px] pt-28 transition-opacity duration-700 sm:px-12 sm:pb-[340px] lg:px-20 lg:pb-[340px] ${onWall ? "pointer-events-none opacity-0" : "opacity-100"}`}>
           <p className="eyebrow mb-6 text-canvas/80 animate-[fadeUp_1s_.2s_both]">Hansung Church · Seoul</p>
           <h1 className="h-display max-w-6xl text-[clamp(2.7rem,7.2vw,7.4rem)] text-canvas animate-[fadeUp_1.1s_.35s_both]">
             행복한 사람이<br />행복한 세상을 <span className="text-orange-light">만듭니다.</span>
           </h1>
         </div>
 
-        {(cur || bulletin || (wall && showWall)) && (
+        {(cur || bulletin) && (
           <div className="absolute inset-x-3 bottom-[68px] sm:inset-x-6 sm:bottom-6 lg:left-auto lg:right-8 lg:bottom-8 lg:w-[620px] animate-[fadeUp_1s_.7s_both]">
-            {wall && showWall && (
-              <a href={wall.href} target="_blank" rel="noopener" className="group mb-2 flex items-center gap-3 border border-ink bg-orange-light px-3 py-2.5 hover:bg-ink hover:text-canvas sm:gap-4 sm:px-4">
-                <span className="eyebrow !text-[11px] shrink-0">{wall.label}</span>
-                <span className="min-w-0 flex-1 truncate text-[15px] font-bold tracking-[-0.03em] sm:text-[16px]"><span className="sm:hidden">{wall.short}</span><span className="hidden sm:inline">{wall.title}</span></span>
-                <ArrowUpRight size={15} className="shrink-0" />
-              </a>
-            )}
             {bulletin && (
               <Link href={bulletin.href} className="group mb-2 flex items-center gap-3 border border-ink bg-canvas px-3 py-2.5 hover:bg-ink hover:text-canvas sm:gap-4 sm:px-4">
                 <span className="eyebrow !text-[11px] shrink-0">한성주보</span>

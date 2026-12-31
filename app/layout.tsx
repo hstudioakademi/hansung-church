@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: "한성교회", description: DESC, images: ["/og.jpg"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  verification: { other: { "naver-site-verification": "a5a31948f08056ae0cff2666ff4a9b3a4d7befa0" } },
 };
 
 // 검색엔진이 읽는 교회 정보

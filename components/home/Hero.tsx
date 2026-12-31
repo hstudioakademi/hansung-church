@@ -20,7 +20,7 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
   const [n, setN] = useState(0);
   const [showWall, setShowWall] = useState(false);
   useEffect(() => { if (wall) setShowWall(Date.now() < Date.parse(wall.until)); }, [wall]);
-  // 1월 1일까지는 첫 화면을 새해 인사 담벼락 하나로 둔다 (사진은 돌지 않는다)
+  // 1월 첫 주일까지는 첫 화면을 새해 인사 담벼락 하나로 둔다 (사진은 돌지 않는다)
   const items = showWall && wall ? [WALL] : slides;
   const onWall = items[s] === WALL;
   useEffect(() => { setS(0); }, [showWall]);

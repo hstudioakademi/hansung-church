@@ -42,8 +42,8 @@ export default function Home() {
   const photo = board("photo").posts.find((p) => cover(p))!;
   const bulletin = board("bulletin").posts[0];
   const bulletinMeta = BOARDS.find((b) => b.slug === "bulletin")!;
-  // 2027 새해 인사 담벼락 — 1월 2일 0시(한국)가 지나면 저절로 내려간다
-  const wall = { href: "https://hansung-newyear.pages.dev/", until: "2027-01-02T00:00:00+09:00" };
+  // 2027 새해 인사 담벼락 — 1월 4일 0시(한국)가 지나면 저절로 내려간다. 신년 첫 주일(1/3) 밤까지 둔다
+  const wall = { href: "https://hansung-newyear.pages.dev/", until: "2027-01-04T00:00:00+09:00" };
   const bulletinCard = {
     title: bulletin.title.replace(/^\[[^\]]*\]\s*/, "").trim() || bulletin.title,
     sub: bulletin.title.match(/^\[([^\]]*)\]/)?.[1] ?? "",

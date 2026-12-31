@@ -20,15 +20,16 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
   const [n, setN] = useState(0);
   const [showWall, setShowWall] = useState(false);
   useEffect(() => { if (wall) setShowWall(Date.now() < Date.parse(wall.until)); }, [wall]);
-  // 새해 인사 담벼락은 사진 사이에 두 번째로 끼어 돌고, 그동안은 더 오래 머문다
-  const items = showWall && wall ? [slides[0], WALL, ...slides.slice(1)] : slides;
+  // 1월 1일까지는 첫 화면을 새해 인사 담벼락 하나로 둔다 (사진은 돌지 않는다)
+  const items = showWall && wall ? [WALL] : slides;
   const onWall = items[s] === WALL;
   useEffect(() => { setS(0); }, [showWall]);
   useEffect(() => {
+    if (items.length < 2) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setS((i) => (i + 1) % items.length), onWall ? 22000 : 6500);
+    const t = setTimeout(() => setS((i) => (i + 1) % items.length), 6500);
     return () => clearTimeout(t);
-  }, [s, items.length, onWall]);
+  }, [s, items.length]);
   const cur = news[n];
   const go = (d: number) => setN((i) => (i + d + news.length) % news.length);
 
@@ -36,7 +37,7 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
     <section className="px-3 pt-3 sm:px-6 sm:pt-5" aria-label="한성교회에 오신 것을 환영합니다">
       <div className="relative mx-auto h-[calc(100svh-24px)] min-h-[640px] max-w-[1440px] overflow-hidden rounded-none bg-ink sm:h-[calc(100svh-40px)] ">
         {items.map((src, i) => src === WALL ? (
-          <div key="wall" className={`absolute inset-0 transition-opacity duration-[1600ms] ${i === s ? "opacity-100" : "opacity-0"}`}>
+          <div key="wall" className={`absolute inset-x-0 bottom-0 top-[66px] overflow-hidden transition-opacity duration-[1600ms] sm:top-[78px] ${i === s ? "opacity-100" : "opacity-0"}`}>
             <a href={wall!.href} target="_blank" rel="noopener" className="block h-full w-full" aria-label="2027 새해 인사 담벼락">
               <iframe src={`${wall!.href}?tv=1`} title="2027 새해 인사 담벼락" loading="lazy" scrolling="no"
                 className="pointer-events-none h-full w-full border-0" />

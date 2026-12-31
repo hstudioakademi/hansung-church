@@ -81,10 +81,15 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
     <section className="px-3 pt-3 sm:px-6 sm:pt-5" aria-label="한성교회에 오신 것을 환영합니다">
       <div className="relative mx-auto h-[calc(100svh-24px)] min-h-[640px] max-w-[1440px] overflow-hidden rounded-none bg-ink sm:h-[calc(100svh-40px)] ">
         {items.map((src, i) => src === WALL ? (
-          <div key="wall" className={`absolute inset-x-0 bottom-0 top-[66px] overflow-hidden transition-opacity duration-[1600ms] sm:top-[78px] ${i === s ? "opacity-100" : "opacity-0"}`}>
-            <a href={wall!.href} target="_blank" rel="noopener" className="block h-full w-full" aria-label="2027 새해 인사 담벼락">
+          <div key="wall" className={`absolute inset-x-0 bottom-[60px] top-[66px] z-20 flex flex-col overflow-hidden transition-opacity duration-[1600ms] sm:bottom-[52px] sm:top-[78px] ${i === s ? "opacity-100" : "opacity-0"}`}>
+            <div className="relative min-h-0 flex-1 overflow-hidden">
               <iframe src={`${wall!.href}?tv=1`} title="2027 새해 인사 담벼락" loading="lazy" scrolling="no"
-                className="pointer-events-none h-full w-full border-0" />
+                className="pointer-events-none absolute inset-0 h-full w-full border-0" />
+              <a href={wall!.href} target="_blank" rel="noopener" className="absolute inset-0" aria-label="2027 새해 인사 담벼락" />
+            </div>
+            <a href={wall!.href} target="_blank" rel="noopener"
+              className="flex shrink-0 items-center justify-center gap-2 border border-ink bg-canvas px-4 py-3 text-[14px] font-bold tracking-[-0.03em] hover:bg-ink hover:text-canvas">
+              인사 모두 보기 <ArrowUpRight size={15} />
             </a>
           </div>
         ) : (
@@ -93,7 +98,7 @@ export default function Hero({ slides, news, sns, bulletin, wall }: { slides: st
             <img src={src} alt="" className={`h-full w-full object-cover grayscale contrast-[1.08] ${i === s ? "kenburns" : ""}`} fetchPriority={i === 0 ? "high" : "low"} />
           </div>
         ))}
-        <div className={`absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,28,30,.85),rgba(28,28,30,.25)_55%,rgba(28,28,30,.1))] transition-opacity duration-700 ${onWall ? "opacity-0" : "opacity-100"}`} />
+        <div className={`pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,28,30,.85),rgba(28,28,30,.25)_55%,rgba(28,28,30,.1))] transition-opacity duration-700 ${onWall ? "opacity-0" : "opacity-100"}`} />
 
         {/* VOUS Church식 세로 레일: 왼쪽 FOLLOW + SNS, 오른쪽 아래로 */}
         <div className="absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-5 text-canvas lg:flex">

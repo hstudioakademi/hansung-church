@@ -40,6 +40,10 @@ export const boardsOf = (s: Section) => BOARDS.filter((b) => b.section === s && 
  *  갤러리H는 작품이 H-빌리지에 올라가고, 금요설교·특새설교는 특별집회에서 함께 본다. */
 const HIDDEN = ["gallery", "friday", "dawn", "darak"];  // 다락방 교안은 부서 소개 「교구·다락방」에서 본다
 export const listedBoards = (s: Section) => boardsOf(s).filter((x) => !HIDDEN.includes(x.slug));
+/** 글이 제 칸에 따로 있지 않고 다른 칸의 글을 모아 보여 주는 칸. 목록 쪽만 만들고 글 쪽은 만들지 않는다. */
+const BORROWED = ["wordcard"];
+export const borrowsPosts = (slug: string) => BORROWED.includes(slug);
+export const postBoards = (s: Section) => boardsOf(s).filter((x) => !BORROWED.includes(x.slug));
 
 const meta = (slug: string) => BOARDS.find((b) => b.slug === slug)!;
 /** 담임목사 말씀인지. 주일설교 칸에는 담임목사 말씀만 둔다. */
@@ -53,10 +57,13 @@ export const byDate = (a: { date: string; title: string; seq: number }, b: { dat
 const weekday = (p: Post) => /금요성령집회|금요예배|특별새벽|특새|신년금식|말씀축제|행축콘퍼런스|아카데미/.test(p.title);
 /** 주일설교 칸에 둘 말씀. */
 const sundayOnly = (p: Post) => senior(p) && !weekday(p);
+/** 담임목사님 주일 말씀을 한 장에 담은 카드. 소식 칸에 올라오지만 말씀카드 칸에서 모아 본다. */
+const wordCard = (p: Post) => /설교\s*노트/.test(p.title);
 /** 그 글이 어느 칸에 묶여 보이는지. 주소는 글이 원래 있던 칸 그대로다. */
 export function shownIn(m: BoardMeta, p: Post): BoardMeta {
   if (m.slug === "friday" || m.slug === "dawn") return meta("special");
   if (m.slug === "sunday" && !sundayOnly(p)) return meta("special");
+  if (m.slug === "news" && wordCard(p)) return meta("wordcard");
   return m;
 }
 /** 한 칸에 보여 줄 글. 특별집회는 주일 강단에 선 강사 말씀과 옛 금요·특새 설교까지 모은다. */
@@ -66,6 +73,9 @@ export function listFor(slug: string): { post: Post; meta: BoardMeta }[] {
     return [...["special", "friday", "dawn"].flatMap((s) => board(s).posts.map((post) => ({ post, meta: meta(s) }))),
             ...board("sunday").posts.filter((p) => !sundayOnly(p)).map((post) => ({ post, meta: meta("sunday") }))]
       .sort((a, b) => byDate(a.post, b.post));
+  // 말씀카드는 소식 칸에 올라온 설교 노트를 모아 본다. 주소는 소식 그대로.
+  if (slug === "wordcard") return board("news").posts.filter(wordCard).map((post) => ({ post, meta: meta("news") }));
+  if (slug === "news") return board("news").posts.filter((p) => !wordCard(p)).map((post) => ({ post, meta: meta("news") }));
   return board(slug).posts.map((post) => ({ post, meta: meta(slug) }));
 }
 
@@ -132,7 +142,7 @@ export function byPerson(name: string): { post: Post; meta: BoardMeta }[] {
 
 export function latest(slugs: string[], n: number) {
   return slugs
-    .flatMap((s) => board(s).posts.slice(0, n).map((p) => ({ p, meta: BOARDS.find((b) => b.slug === s)! })))
+    .flatMap((s) => listFor(s).slice(0, n).map(({ post, meta }) => ({ p: post, meta })))
     .sort((a, b) => byDate(a.p, b.p))
     .slice(0, n);
 }

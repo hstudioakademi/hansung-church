@@ -4,7 +4,7 @@ import PageHero, { Wrap } from "./PageHero";
 import BoardList, { type Item } from "./BoardList";
 import LiveList from "./LiveList";
 import { ArrowUpRight, Download, Play } from "./Icons";
-import { BOARDS, board, boardsOf, listedBoards, listFor, shownIn, part, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
+import { BOARDS, board, boardsOf, postBoards, listedBoards, listFor, shownIn, part, cover, fmtDate, href, niceTitle, asset, ytThumb, byPerson, plainName, site, type Section, type BoardMeta, type Post, type Person } from "@/lib/data";
 import { bookOf } from "@/lib/bible";
 
 const toItem = (p: Post, m: BoardMeta, label?: string): Item => {
@@ -21,7 +21,7 @@ export function hubParams(section: Section) {
   return boardsOf(section).map((b) => ({ slug: b.slug }));
 }
 export function postParams(section: Section) {
-  return boardsOf(section).flatMap((b) => board(b.slug).posts.map((p) => ({ slug: b.slug, seq: String(p.seq) })));
+  return postBoards(section).flatMap((b) => board(b.slug).posts.map((p) => ({ slug: b.slug, seq: String(p.seq) })));
 }
 
 // Elevation식: 맨 위 최신 설교 배너
@@ -76,23 +76,23 @@ export function Hub({ section }: { section: Section }) {
       )}
       <Wrap className="space-y-24 pb-32">
         {listedBoards(section).map((m) => {
-          const b = board(m.slug);
-          const items = b.posts.slice(0, m.kind === "video" ? 3 : 4);
+          const rows = listFor(m.slug);
+          const items = rows.slice(0, m.kind === "video" ? 3 : 4);
           return (
             <section key={m.slug} aria-labelledby={`h-${m.slug}`}>
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-t border-dust pt-8" data-reveal>
                 <div>
                   <h2 id={`h-${m.slug}`} className="h-section text-[clamp(1.8rem,3vw,2.6rem)]">{m.name}</h2>
-                  <p className="mt-2 text-slate">{m.blurb} · {b.posts.length}건</p>
+                  <p className="mt-2 text-slate">{m.blurb} · {rows.length}건</p>
                 </div>
                 <Link href={href(m)} className="pill pill-line !py-2.5 text-sm">전체 보기 <ArrowUpRight size={15} /></Link>
               </div>
               <ul className={`grid gap-5 sm:grid-cols-2 ${m.kind === "video" ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-                {items.map((p) => {
+                {items.map(({ post: p, meta: pm }) => {
                   const t = niceTitle(p, m); const c = cover(p);
                   return (
                     <li key={p.seq} data-reveal>
-                      <Link href={href(m, p.seq)} className="group block" data-yt={p.youtube[0]} data-title={t.title}>
+                      <Link href={href(pm, p.seq)} className="group block" data-yt={p.youtube[0]} data-title={t.title}>
                         {m.kind !== "text" && (
                           <div className={`relative mb-4 overflow-hidden rounded-none bg-ghost ${m.kind === "video" ? "aspect-video" : "aspect-[4/5]"}`}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -184,24 +184,27 @@ export function PreacherPage({ name }: { name: string }) {
 export function PostPage({ section, slug, seq }: { section: Section; slug: string; seq: string }) {
   const m = BOARDS.find((b) => b.slug === slug && b.section === section);
   if (!m) notFound();
-  const posts = board(slug).posts;
-  const i = posts.findIndex((p) => String(p.seq) === seq);
-  if (i < 0) notFound();
-  const p = posts[i]; const t = niceTitle(p, m);
-  const newer = posts[i - 1]; const older = posts[i + 1];
+  const here = board(slug).posts.find((x) => String(x.seq) === seq);
+  if (!here) notFound();
+  // 묶여 보이는 칸(말씀카드·특별집회) 안에서 앞뒤 글을 오간다
+  const shown = shownIn(m, here);
+  const sib = listFor(shown.slug);
+  const i = sib.findIndex((x) => String(x.post.seq) === seq);
+  const p = here; const t = niceTitle(p, shown);
+  const newer = i > 0 ? sib[i - 1] : undefined; const older = i >= 0 ? sib[i + 1] : undefined;
   return (
     <article className="pb-32">
       <header className="mx-auto max-w-5xl px-6 pb-12 pt-36 sm:px-8 sm:pt-44">
         <nav aria-label="현재 위치" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-slate">
           <Link href="/" className="hover:text-orange">홈</Link><span className="text-dust">/</span>
           <Link href={`/${section}/`} className="hover:text-orange">{section === "tv" ? "한성TV" : "한성LIFE"}</Link><span className="text-dust">/</span>
-          <Link href={href(m)} className="hover:text-orange">{m.name}</Link>
+          <Link href={href(shown)} className="hover:text-orange">{shown.name}</Link>
         </nav>
-        <p className="eyebrow mb-5">{m.name}</p>
+        <p className="eyebrow mb-5">{shown.name}</p>
         <h1 className="h-display text-[clamp(2.1rem,4.6vw,4rem)]">{t.title}</h1>
         <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-slate">
           {p.bible && <div className="flex gap-2"><dt className="font-bold text-ink">본문</dt><dd>{p.bible}</dd></div>}
-          {t.who && <div className="flex gap-2"><dt className="font-bold text-ink">{m.slug.startsWith("praise") || m.slug === "choir" ? "인도" : "설교"}</dt><dd>{t.who}</dd></div>}
+          {t.who && <div className="flex gap-2"><dt className="font-bold text-ink">{shown.slug.startsWith("praise") || shown.slug === "choir" ? "인도" : "설교"}</dt><dd>{t.who}</dd></div>}
           <div className="flex gap-2"><dt className="font-bold text-ink">날짜</dt><dd style={{ fontFamily: "var(--font-display)" }}>{fmtDate(p.date)}</dd></div>
         </dl>
       </header>
@@ -231,11 +234,11 @@ export function PostPage({ section, slug, seq }: { section: Section; slug: strin
         )}
 
         <nav aria-label="다른 글" className="mt-16 grid gap-3 border-t border-dust pt-10 sm:grid-cols-2">
-          {older ? <Link href={href(m, older.seq)} className="rounded-none border border-dust bg-white p-6 hover:bg-lifted"><span className="text-sm text-slate">이전 글</span><span className="mt-1 line-clamp-2 block font-bold">{niceTitle(older, m).title}</span></Link> : <span />}
-          {newer ? <Link href={href(m, newer.seq)} className="rounded-none border border-dust bg-white p-6 text-right hover:bg-lifted"><span className="text-sm text-slate">다음 글</span><span className="mt-1 line-clamp-2 block font-bold">{niceTitle(newer, m).title}</span></Link> : <span />}
+          {older ? <Link href={href(older.meta, older.post.seq)} className="rounded-none border border-dust bg-white p-6 hover:bg-lifted"><span className="text-sm text-slate">이전 글</span><span className="mt-1 line-clamp-2 block font-bold">{niceTitle(older.post, older.meta).title}</span></Link> : <span />}
+          {newer ? <Link href={href(newer.meta, newer.post.seq)} className="rounded-none border border-dust bg-white p-6 text-right hover:bg-lifted"><span className="text-sm text-slate">다음 글</span><span className="mt-1 line-clamp-2 block font-bold">{niceTitle(newer.post, newer.meta).title}</span></Link> : <span />}
         </nav>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-          <Link href={href(m)} className="pill pill-ink">{m.name} 목록</Link>
+          <Link href={href(shown)} className="pill pill-ink">{shown.name} 목록</Link>
         </div>
       </div>
     </article>

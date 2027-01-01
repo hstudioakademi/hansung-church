@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BOARDS, board, href } from "@/lib/data";
+import { BOARDS, board, borrowsPosts, href } from "@/lib/data";
 
 export const dynamic = "force-static";
 
@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const posts = board(b.slug).posts;
     if (!posts.length) continue;
     out.push({ url: SITE + href(b), lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+    if (borrowsPosts(b.slug)) continue;  // 글은 원래 칸 주소에 있다
     for (const p of posts) {
       out.push({ url: SITE + href(b, p.seq), lastModified: p.date ? new Date(p.date) : now, changeFrequency: "monthly", priority: 0.5 });
     }

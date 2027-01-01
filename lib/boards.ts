@@ -19,6 +19,7 @@ export const BOARDS: BoardMeta[] = [
   { slug: "choir", code: "worship02_3", name: "찬양대", section: "tv", kind: "video", blurb: "주일예배 찬양대 찬양" },
   { slug: "notice", code: "community01", name: "공지사항", section: "life", kind: "text", blurb: "교회 행정 안내와 신청" },
   { slug: "news", code: "news01", name: "소식", section: "life", kind: "photo", blurb: "카드로 보는 한 주의 교회 이야기" },
+  { slug: "wordcard", code: "news01", name: "말씀카드", section: "life", kind: "photo", blurb: "담임목사님 주일 말씀을 한 장으로" },
   { slug: "photo", code: "community02", name: "사진첩", section: "life", kind: "photo", blurb: "예배와 행사 현장을 담은 사진" },
   { slug: "bulletin", code: "intro04", name: "교회주보", section: "life", kind: "photo", blurb: "매주 발행하는 한성교회 주보" },
   { slug: "darak", code: "darak01", name: "다락방 교안", section: "life", kind: "photo", blurb: "이번 주 다락방에서 나눌 본문과 질문" },

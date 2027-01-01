@@ -156,9 +156,9 @@ export default function Home() {
           </div>
           <div data-reveal>
             <WorshipAccordion panels={[
-              { key: "sun", title: "주일 예배", en: "Sunday", img: img("hero-stage"), rows: s.worship["주일 예배"] },
+              { key: "sun", title: "주일 예배", en: "Sunday", img: img("worship-sun"), rows: s.worship["주일 예배"] },
               { key: "kids", title: "교회학교", en: "Next generation", img: img("kids-art"), rows: s.worship["교회학교"] },
-              { key: "week", title: "주중 예배", en: "Weekdays", img: img("praise"), rows: s.worship["주중 예배"] },
+              { key: "week", title: "주중 예배", en: "Weekdays", img: img("worship-week"), rows: s.worship["주중 예배"] },
             ]} />
           </div>
         </div>

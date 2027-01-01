@@ -16,8 +16,8 @@ export default function WorshipAccordion({ panels }: { panels: Panel[] }) {
           <div key={p.key} onMouseEnter={() => setOpen(i)} onFocus={() => setOpen(i)}
             className={`group relative overflow-hidden rounded-none bg-ink text-canvas transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] lg:min-w-[120px] lg:basis-0 ${on ? "lg:grow-[3.2]" : "lg:grow"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.img} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${on ? "scale-100 opacity-45" : "scale-110 opacity-70 grayscale"}`} />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+            <img src={p.img} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${on ? "scale-100 opacity-45" : "scale-110 grayscale brightness-[1.5] contrast-[1.05]"}`} />
+            <div className={`absolute inset-0 bg-gradient-to-t ${on ? "from-ink via-ink/40 to-transparent" : "from-ink/80 via-ink/15 to-ink/45"}`} />
             <div className="relative flex h-full min-h-[380px] flex-col justify-between p-7 sm:p-9">
               <div className="flex items-start justify-between gap-4">
                 <div>
